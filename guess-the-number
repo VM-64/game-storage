@@ -1,0 +1,15 @@
+function start() {
+var answer=Randomizer.nextInt(1,100);
+var guess;
+ while(guess!=answer){
+     readInt("Guess the number between 1 and 100:  ");
+     if(guess>answer){
+         println("That guess was too high.");
+     }
+     if(guess<answer){
+         println("That guess was too low.");
+     }
+     if(guess==answer){
+         println("You guessed the right number.");
+     }
+ 
