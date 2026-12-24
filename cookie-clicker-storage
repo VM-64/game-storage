@@ -5,7 +5,7 @@ function start() {
 println(“Click the cookie”);
 var cookie = new Circle(60); 
 cookie.setPosition(getWidth() / 2, getHeight() / 2); 
-cookie.setColor(“brown”); 
+cookie.setColor("brown"); 
 add(cookie); 
 displayedScore = new Text("Clicks: 0", "25pt Arial");
 displayedScore.setPosition(120, 75); 
