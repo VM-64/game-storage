@@ -1,0 +1,21 @@
+function start() {
+   while(question!=-1){
+   var streak=0
+   println("Type -1 and then cancel to end game");
+   var question=readLine("Heads or Tails: ");
+   var value=Randomizer.nextInt(1,100);
+   if(value>=50){
+       println("Heads");
+   }
+   if(value<50){
+       println("Tails");
+   }
+   var point=readBoolean("Did you get it right? ");
+   if(point==true){
+       streak++
+   }else{
+       streak=0
+   }
+   println("Current Streak: "+streak);
+}
+}
