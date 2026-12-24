@@ -11,7 +11,7 @@ The scripts stored in this repository contain standalone game logic written for 
 
 ## Credits & Disclaimer
 
-All core game logic was coded independently by Vaibhav Madhurakavi, with AI assistance used for debugging. While some concepts were inspired by introductory coursework, this archive is intended strictly for personal portfolio storage and is not affiliated with any educational platform.
+All core game code was written by Vaibhav Madhurakavi, with AI used for debugging and improvements. While some concepts were inspired by introductory coursework, this archive is intended strictly for personal portfolio storage and is not affiliated with any educational platform.
 
 ## License
 
