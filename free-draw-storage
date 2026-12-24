@@ -14,7 +14,7 @@ let txt1 = new Text("Pen","15pt Times New Roman");
     txt4.setPosition(10,15.5);
     txt4.setColor(Color.BLACK);
     txt4.layer = 1000
-    var border = readBoolean("Do you want a border?: ");
+    var border = readBoolean("Do you want a frame?: ");
 //Pre Condition: There is a empty canvas. This function was made by everyone.
 //Post Condition: You can draw whatever you want on this canvas.
 function start(){
