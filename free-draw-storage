@@ -111,7 +111,7 @@ function ink(e){
     rect.setPosition(e.getX(),e.getY());
     rect.setColor(Color.BLACK);
     rect.setOpacity(0.9);
-    add(rect);4
+    add(rect);
 }
 
 function key3(){
