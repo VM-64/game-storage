@@ -1,0 +1,124 @@
+var streak = 0;
+var best = 0;
+var playerGuess = "";
+var flipping = false;
+
+var scoreText;
+var coinWord;
+var message;
+
+function start() {
+    var title = new Text("Coin Flip Game", "18pt Arial");
+    title.setPosition(115, 42);
+    add(title);
+
+    scoreText = new Text("Streak: 0   Biggest Streak: 0", "12pt Arial");
+    scoreText.setPosition(95, 72);
+    add(scoreText);
+
+    var coin = new Circle(65);
+    coin.setPosition(200, 160);
+    coin.setColor(Color.GRAY);
+    add(coin);
+
+    coinWord = new Text("FLIP", "18pt Arial");
+    coinWord.setPosition(160, 168);
+    coinWord.setColor(Color.WHITE);
+    add(coinWord);
+
+    message = new Text("Call Heads or Tails!", "14pt Arial");
+    message.setPosition(95, 255);
+    add(message);
+
+    var headsButton = new Rectangle(165, 45);
+    headsButton.setPosition(30, 275);
+    headsButton.setColor(Color.BLUE);
+    add(headsButton);
+
+    var headsWord = new Text("Call Heads", "13pt Arial");
+    headsWord.setPosition(68, 303);
+    headsWord.setColor(Color.WHITE);
+    add(headsWord);
+
+    var tailsButton = new Rectangle(165, 45);
+    tailsButton.setPosition(205, 275);
+    tailsButton.setColor(Color.BLUE);
+    add(tailsButton);
+
+    var tailsWord = new Text("Call Tails", "13pt Arial");
+    tailsWord.setPosition(248, 303);
+    tailsWord.setColor(Color.WHITE);
+    add(tailsWord);
+
+    var resetButton = new Rectangle(340, 40);
+    resetButton.setPosition(30, 332);
+    resetButton.setColor(Color.RED);
+    add(resetButton);
+
+    var resetWord = new Text("Reset", "13pt Arial");
+    resetWord.setPosition(175, 357);
+    resetWord.setColor(Color.WHITE);
+    add(resetWord);
+
+    mouseClickMethod(clickStuff);
+}
+
+function clickStuff(e) {
+    var x = e.getX();
+    var y = e.getY();
+
+    if (flipping == false) {
+        if (x >= 30 && x <= 370 && y >= 332 && y <= 372) {
+            streak = 0;
+            coinWord.setText("FLIP");
+            message.setText("Call Heads or Tails!");
+            scoreText.setText("Streak: 0   Biggest Streak: " + best);
+        }
+
+        if (x >= 30 && x <= 195 && y >= 275 && y <= 320) {
+            startFlip("HEADS");
+        }
+
+        if (x >= 205 && x <= 370 && y >= 275 && y <= 320) {
+            startFlip("TAILS");
+        }
+    }
+}
+
+function startFlip(guess) {
+    playerGuess = guess;
+    flipping = true;
+    coinWord.setText("...");
+    message.setText("Flipping...");
+    setTimer(showResult, 500);
+}
+
+function showResult() {
+    stopTimer(showResult);
+    flipping = false;
+
+    var num = Randomizer.nextInt(1, 2);
+    var result = "TAILS";
+
+    if (num == 1) {
+        result = "HEADS";
+    }
+
+    coinWord.setText(result);
+
+    if (playerGuess == result) {
+        streak++;
+        message.setText("You Won! It was " + result + "!");
+
+        if (streak > best) {
+            best = streak;
+        }
+    }
+
+    if (playerGuess != result) {
+        streak = 0;
+        message.setText("You Lost! It was " + result + "!");
+    }
+
+    scoreText.setText("Streak: " + streak + "   Biggest Streak: " + best);
+}
