@@ -1,0 +1,2547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>play-js-games — CS Arcade &amp; Algorithm Lab (@vm-64)</title>
+  <meta name="description" content="Client-side JavaScript mini-games and Computer Science algorithm lab by Vaibhav Madhurakavi (@vm-64). Zero servers, zero tracking.">
+  <meta name="author" content="Vaibhav Madhurakavi">
+  <meta name="theme-color" content="#0f172a">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; frame-src 'self' https://vm-64.github.io blob:; connect-src 'self' https://vm-64.github.io; object-src 'none'; base-uri 'self';">
+  <link id="dynFavicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b82f6'/%3E%3Cpath d='M20 24L12 32L20 40M44 24L52 32L44 40M36 20L28 44' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.2);
+      --accent: #3b82f6;
+      --accent-2: #8b5cf6;
+      --accent-ink: #ffffff;
+      --success: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+      --cat-alg: #10b981;
+      --cat-prob: #f59e0b;
+      --cat-comb: #8b5cf6;
+      --cat-can: #06b6d4;
+      --cat-sim: #f43f5e;
+    }
+    body[data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+      --accent: #2563eb;
+      --accent-2: #7c3aed;
+      --accent-ink: #ffffff;
+      --success: #16a34a;
+      --warn: #d97706;
+      --danger: #dc2626;
+    }
+    body[data-theme="ut"] {
+      --bg: #14100e;
+      --surface: #1d1714;
+      --surface-2: #2b211c;
+      --text: #faf5f0;
+      --muted: #c2b2a6;
+      --border: rgba(214, 158, 114, 0.22);
+      --accent: #bf5700;
+      --accent-2: #f59e0b;
+      --accent-ink: #ffffff;
+    }
+
+    body[data-accent="emerald"] { --accent: #10b981; --accent-2: #06b6d4; }
+    body[data-accent="violet"] { --accent: #8b5cf6; --accent-2: #ec4899; }
+    body[data-accent="burnt"] { --accent: #bf5700; --accent-2: #f59e0b; }
+    body[data-accent="rose"] { --accent: #f43f5e; --accent-2: #fb923c; }
+    body[data-accent="amber"] { --accent: #d97706; --accent-2: #eab308; }
+    body[data-accent="cyan"] { --accent: #06b6d4; --accent-2: #3b82f6; }
+    body[data-accent="crimson"] { --accent: #e11d48; --accent-2: #8b5cf6; }
+    body[data-accent="teal"] { --accent: #0d9488; --accent-2: #38bdf8; }
+    body[data-accent="indigo"] { --accent: #6366f1; --accent-2: #3b82f6; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 15% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%),
+        radial-gradient(ellipse 65% 40% at 85% 5%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 60%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    body[data-backdrop="dots"] {
+      background-image:
+        radial-gradient(color-mix(in srgb, var(--text) 10%, transparent) 1px, transparent 1px),
+        radial-gradient(ellipse 80% 45% at 15% 0%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 65%);
+      background-size: 24px 24px, 100% 100%;
+    }
+    body[data-backdrop="flat"] { background-image: none; }
+    body[data-backdrop="aurora"] {
+      background-image:
+        radial-gradient(ellipse 75% 50% at 10% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+        radial-gradient(ellipse 75% 50% at 90% 10%, color-mix(in srgb, var(--accent-2) 20%, transparent), transparent 60%);
+    }
+    body[data-backdrop="diagonal"] {
+      background-image:
+        repeating-linear-gradient(-45deg, color-mix(in srgb, var(--text) 3%, transparent) 0 1px, transparent 1px 18px),
+        radial-gradient(ellipse 80% 45% at 15% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 65%);
+    }
+
+    .hidden { display: none !important; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    /* Chromebook & Laptop Friendly Single-Line Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      min-height: 56px;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+    }
+    .nav-inner {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 0;
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 27px;
+      height: 27px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .flair-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: color-mix(in srgb, var(--accent) 14%, var(--surface-2));
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+    .search-box { flex: 1 1 110px; max-width: 195px; min-width: 90px; }
+    .search-input {
+      width: 100%;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 12.5px;
+      outline: none;
+    }
+    .search-input::placeholder { color: var(--muted); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .nav-actions::-webkit-scrollbar { display: none; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { opacity: 0.92; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn.sec { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .btn.sec:hover:not(:disabled) { border-color: var(--accent); opacity: 1; }
+    .btn.ghost { background: transparent; color: var(--muted); border-color: transparent; }
+    .btn.ghost:hover { color: var(--text); background: var(--surface-2); opacity: 1; }
+    .btn.sm { height: 30px; padding: 0 9px; font-size: 12px; }
+    .btn.active { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface-2)); }
+
+    .token-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--warn) 14%, var(--surface-2));
+      border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent);
+      color: var(--warn);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    body[data-theme="light"] .token-pill { color: #b45309; }
+    .ready-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--success);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .select-input {
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 16px 14px 24px; }
+
+    /* Cycling Feature Spotlight Banner */
+    .spotlight-banner {
+      background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 13%, var(--surface)), color-mix(in srgb, var(--accent-2) 10%, var(--surface)));
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .spotlight-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .spotlight-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .spotlight-main h1 { margin: 0 0 3px; font-size: 17.5px; font-weight: 700; letter-spacing: -0.01em; }
+    .spotlight-main p { margin: 0; font-size: 13px; color: var(--muted); max-width: 650px; }
+    .spotlight-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .dots { display: flex; align-items: center; gap: 6px; }
+    .dot-btn {
+      width: 22px;
+      height: 6px;
+      border-radius: 999px;
+      border: none;
+      background: var(--border);
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.15s ease, width 0.15s ease;
+    }
+    .dot-btn.active { width: 34px; background: var(--accent); }
+
+    /* Filter Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      height: 29px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill:hover { color: var(--text); border-color: var(--muted); }
+    .pill.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+    /* Game Grid & Cards */
+    .game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--card-accent, var(--accent));
+      border-radius: var(--radius);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--card-accent, var(--accent)); }
+    body[data-cardstyle="glow"] .card { box-shadow: 0 6px 20px color-mix(in srgb, var(--card-accent, var(--accent)) 14%, transparent); }
+    body[data-cardstyle="blueprint"] .card-banner {
+      background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    body[data-cardstyle="tinted"] .card {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--card-accent, var(--accent)) 9%, var(--surface)) 0%, var(--surface) 45%);
+    }
+    body[data-cardstyle="double"] .card {
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--card-accent, var(--accent)) 22%, transparent);
+    }
+    body[data-cardstyle="leftbar"] .card {
+      border-top-width: 1px;
+      border-left: 4px solid var(--card-accent, var(--accent));
+    }
+    body[data-cardstyle="mono"] .card {
+      border-top-width: 1px;
+      border-color: color-mix(in srgb, var(--text) 24%, transparent);
+    }
+
+    .card-banner {
+      height: 84px;
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--card-accent, var(--accent)) 8%, var(--surface-2));
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-banner svg { width: 100%; height: 100%; display: block; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge.cat {
+      color: var(--card-accent, var(--accent));
+      background: color-mix(in srgb, var(--card-accent, var(--accent)) 12%, transparent);
+      border-color: color-mix(in srgb, var(--card-accent, var(--accent)) 30%, transparent);
+    }
+    .badge.ok { color: var(--success); border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.08); }
+    .badge.warn { color: var(--warn); border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.08); }
+    .card-top-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .card-title { font-size: 15.5px; font-weight: 700; margin: 4px 0 2px; }
+    .card-desc { font-size: 12.5px; color: var(--muted); margin: 0; }
+    .card-foot { display: flex; align-items: center; gap: 8px; padding-top: 2px; }
+    .fav-btn {
+      width: 32px;
+      height: 30px;
+      padding: 0;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .fav-btn.saved { color: #f43f5e; border-color: rgba(244, 63, 94, 0.4); background: rgba(244, 63, 94, 0.08); }
+
+    /* Bottom Portfolio & Understanding the Games Section */
+    .portfolio-section {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .portfolio-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .portfolio-head h2 { margin: 0 0 4px; font-size: 17px; font-weight: 700; }
+    .portfolio-head p { margin: 0; font-size: 13px; color: var(--muted); }
+    .sub-heading { margin: 14px 0 8px; font-size: 14px; font-weight: 700; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .guide-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--guide-accent, var(--accent));
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+    .guide-card p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .portfolio-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .stat-chip { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; font-size: 12px; }
+    .stat-chip span { display: block; font-size: 11px; color: var(--muted); }
+    .stat-chip strong { font-size: 12.5px; }
+
+    /* Active Game Stage — Fits Cleanly on 11" Chromebooks & All Laptops */
+    .stage-wrap { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    .stage-wrap.with-side { grid-template-columns: minmax(0, 1fr) 330px; }
+    @media (max-width: 960px) { .stage-wrap.with-side { grid-template-columns: 1fr; } }
+
+    .challenge-bar {
+      background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 8px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .challenge-bar.won {
+      background: color-mix(in srgb, var(--success) 14%, var(--surface));
+      border-color: var(--success);
+    }
+    .stage-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    body[data-stageframe="accent"] .stage-frame { border-color: var(--accent); border-width: 2px; }
+    body[data-stageframe="studio"] .stage-frame { box-shadow: 0 12px 32px rgba(0,0,0,0.25); }
+    body[data-stageframe="cinema"] .stage-frame { border-radius: 18px; border-color: color-mix(in srgb, var(--accent-2) 45%, var(--border)); }
+    body[data-stageframe="flat"] .stage-frame { border-radius: 6px; box-shadow: none; }
+
+    .stage-viewport {
+      position: relative;
+      width: 100%;
+      height: clamp(340px, calc(100vh - 175px), 660px);
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .has-challenge .stage-viewport {
+      height: clamp(310px, calc(100vh - 228px), 620px);
+    }
+    #gameIframe { width: 100%; height: 100%; border: none; display: block; background: #ffffff; }
+    .not-found-box {
+      width: 100%;
+      height: 100%;
+      background: var(--surface);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 20px;
+      gap: 10px;
+    }
+    .not-found-code { font-size: 46px; font-weight: 800; letter-spacing: -0.03em; color: var(--accent); line-height: 1; }
+    .not-found-box h2 { margin: 0; font-size: 18px; font-weight: 700; }
+    .not-found-box p { margin: 0; max-width: 420px; font-size: 13.5px; color: var(--muted); }
+
+    /* Challenge Victory Overlay inside Stage */
+    .challenge-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(4px);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 10px;
+    }
+    .challenge-overlay.celebrate-pulse { border: 3px solid var(--success); }
+    .challenge-overlay h2 { margin: 0; font-size: 22px; }
+    .challenge-overlay p { margin: 0; font-size: 13.5px; color: #cbd5e1; max-width: 380px; }
+
+    .stage-bar {
+      background: var(--surface);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stage-bar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .stage-title { font-weight: 700; font-size: 13.5px; }
+    .hud-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 12%, var(--surface-2));
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Hidden-until-opened Side Drawer */
+    .side-drawer { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px; font-size: 13px; }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .metric-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+    .metric-lbl { font-size: 11px; color: var(--muted); display: block; }
+    .metric-val { font-size: 13px; font-weight: 700; }
+    .code-block { background: #090d16; color: #e2e8f0; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 11.5px; line-height: 1.5; overflow-x: auto; white-space: pre-wrap; margin: 8px 0 0; }
+
+    /* Panels, Shop, Quests & Modals */
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+    .arch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 12px 0; }
+    .arch-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 12.5px; }
+    .earn-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--accent) 8%, var(--surface-2));
+      border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--border));
+      font-size: 12px;
+    }
+    .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; margin-top: 10px; }
+    .shop-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .shop-item.equipped { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface-2)); }
+    .swatch { width: 16px; height: 16px; border-radius: 50%; display: inline-block; border: 1px solid rgba(255,255,255,0.25); flex-shrink: 0; }
+    .list-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 760px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .modal-head h2 { margin: 0; font-size: 17px; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 90;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Footer */
+    .footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 14px 26px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .footer-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .foot-link {
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .foot-link:hover { color: var(--accent); text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      .navbar { height: auto; }
+      .nav-inner { flex-wrap: wrap; padding: 8px 12px; }
+      .search-box { order: 3; max-width: 100%; flex: 1 1 100%; }
+      .nav-actions { flex: 1 1 auto; justify-content: flex-end; }
+    }
+    @media (max-width: 560px) {
+      .nav-actions { width: 100%; justify-content: flex-start; }
+    }
+    @media print {
+      .navbar, #spotlightBanner, .toolbar, #gameGrid, #stageView, #studyView, .footer, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .portfolio-section { border: none; padding: 0; margin: 0; }
+    }
+  </style>
+</head>
+<body data-theme="slate" data-accent="default" data-cardstyle="minimal" data-stageframe="standard" data-backdrop="default">
+
+  <!-- Sticky Single-Line Navbar (Fits Chromebooks & Laptops Cleanly) -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <button class="brand" onclick="goLobby()" aria-label="Go to Game Lobby">
+        <span class="brand-mark">JS</span>
+        <span>play-js-games</span>
+        <span class="flair-tag hidden" id="navFlairTag">Explorer</span>
+      </button>
+
+      <div class="search-box">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search games, Big-O..." aria-label="Search games or CS topics">
+      </div>
+
+      <div class="nav-actions">
+        <button class="token-pill" onclick="openHub('shop')" title="Open Cosmetics Shop">
+          Shop &bull; <span id="navTokens">15</span>C
+        </button>
+        <button class="btn sec sm" id="navQuestsBtn" onclick="openHub('quests')" title="Quests &amp; How to Earn Coins">
+          Quests <span class="ready-dot hidden" id="navQuestDot">0</span>
+        </button>
+        <button class="btn sec sm" onclick="openHub('challenge')" title="Challenge Mode &amp; Duels">Challenge</button>
+        <button class="btn sec sm" onclick="launchRandom()" title="Launch a random playable game">Random</button>
+        <button class="btn sec sm" id="btnMute" onclick="toggleMute()" title="Toggle procedural audio (M)">Muted (M)</button>
+        <select id="themeSelect" class="select-input" aria-label="Select base theme" onchange="setTheme(this.value)">
+          <option value="slate">Midnight Slate</option>
+          <option value="light">Clean Paper Light</option>
+          <option value="ut">UT Burnt Orange</option>
+        </select>
+        <button class="btn sec sm" onclick="openModal('docsModal')" title="Device Save &amp; Docs">Docs</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- LOBBY VIEW -->
+    <section id="lobbyView">
+      <!-- Cycling Feature Spotlight Banner -->
+      <div class="spotlight-banner" id="spotlightBanner">
+        <div class="spotlight-main">
+          <div>
+            <span class="spotlight-tag" id="spotTag">Feature Spotlight</span>
+            <h1 id="spotTitle">Challenge Mode &amp; Instant Wins</h1>
+            <p id="spotDesc">Challenge friends with seeded links—hit the target (like 2 in a row in Coin Flip) to automatically win +10 Coins.</p>
+          </div>
+          <div class="row">
+            <button class="btn sec sm hidden" id="btnContinue" onclick="continueLastGame()">Continue Playing</button>
+            <button class="btn sm" id="spotCtaBtn" onclick="runSpotAction()">Open Challenge Mode</button>
+            <a class="btn sec sm hidden" id="spotCtaLink" href="https://github.com/vm-64" target="_blank" rel="noopener noreferrer">Follow @vm-64 on GitHub</a>
+          </div>
+        </div>
+        <div class="spotlight-controls">
+          <div class="dots" id="spotDots" aria-label="Spotlight Slides"></div>
+          <div class="row" style="gap:6px;">
+            <span style="font-size:11.5px;color:var(--muted);">Auto-saves on your device (no login needed)</span>
+            <button class="btn sec sm" style="height:26px;padding:0 8px;font-size:11.5px;" onclick="stepSpotlight(-1)" aria-label="Previous highlight">&larr;</button>
+            <button class="btn sec sm" style="height:26px;padding:0 8px;font-size:11.5px;" onclick="stepSpotlight(1)" aria-label="Next highlight">&rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean Filter Toolbar -->
+      <div class="toolbar">
+        <div class="pills" id="filterPills">
+          <button class="pill active" data-cat="all">All (5)</button>
+          <button class="pill" data-cat="fav">Favorites</button>
+          <button class="pill" data-cat="Algorithms">Algorithms</button>
+          <button class="pill" data-cat="Probability">Probability</button>
+          <button class="pill" data-cat="Combinatorics">Combinatorics</button>
+          <button class="pill" data-cat="Canvas">Canvas</button>
+          <button class="pill" data-cat="Simulation">Simulation</button>
+          <button class="pill" data-cat="ready">Ready to Play</button>
+        </div>
+        <div class="row">
+          <span class="badge" id="masteredCount">Mastered: 0 / 5</span>
+          <select id="sortSelect" class="select-input" aria-label="Sort games" onchange="renderLobby()">
+            <option value="default">Sort: Featured</option>
+            <option value="az">Sort: A–Z</option>
+            <option value="best">Sort: Played First</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="game-grid" id="gameGrid"></div>
+
+      <!-- Bottom Portfolio + Understanding the Games Area -->
+      <section class="portfolio-section" id="portfolioSection" aria-labelledby="portfolioHeading">
+        <div class="portfolio-head">
+          <div>
+            <span class="spotlight-tag" style="margin-bottom:2px;">Portfolio</span>
+            <h2 id="portfolioHeading">Portfolio — Vaibhav Madhurakavi (@vm-64)</h2>
+            <p>Everything a college admissions officer or reviewer needs to know: zero-server Vanilla HTML5, CSS3 &amp; ES6+ JavaScript, automatic device-only storage, and strict privacy.</p>
+          </div>
+          <div class="row no-print">
+            <button class="btn sec sm" onclick="toggleStudyView(true)">Code &amp; Study View</button>
+            <button class="btn sec sm" onclick="copyPortfolioSummary()">Copy Summary</button>
+            <button class="btn sec sm" onclick="window.print()">Print / PDF</button>
+            <a class="btn sm" href="https://github.com/vm-64/play-js-games" target="_blank" rel="noopener noreferrer">View GitHub Repo</a>
+          </div>
+        </div>
+
+        <div class="arch-grid">
+          <div class="arch-card">
+            <strong>Algorithms &amp; Math</strong><br>
+            Binary Search bisection (<code>O(log N)</code>), Combinatorial Search-Space modeling (<code>O(|&Sigma;|<sup>L</sup>)</code>), and Bernoulli Probability (<code>O(1)</code>).
+          </div>
+          <div class="arch-card">
+            <strong>Browser &amp; DOM Bridge</strong><br>
+            Same-origin <code>iframe</code> observer using <code>MutationObserver</code>, <code>postMessage</code> origin checks, <code>AbortController</code> cleanup, and live <code>404</code> routing.
+          </div>
+          <div class="arch-card">
+            <strong>Privacy &amp; Security</strong><br>
+            Strict Content Security Policy (<code>CSP</code>), <code>SafeStorage</code> (Guest/Incognito resilient), and zero PII / COPPA-FERPA safe design.
+          </div>
+          <div class="arch-card">
+            <strong>Procedural Web Audio</strong><br>
+            Client-side ADSR waveform synthesis via <code>AudioContext</code> with automatic node cleanup and muted-by-default classroom safety.
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Understanding the Games</h3>
+        <div class="guide-grid" id="portfolioGuideGrid"></div>
+
+        <div class="portfolio-stats">
+          <div class="stat-chip"><span>Tech Stack</span><strong>100% Vanilla JS / HTML5 / CSS3</strong></div>
+          <div class="stat-chip"><span>External Dependencies</span><strong>0 packages &bull; 0 servers</strong></div>
+          <div class="stat-chip"><span>Seeded Challenges</span><strong>URL Hash PRNG (#challenge=...)</strong></div>
+          <div class="stat-chip"><span>Device Storage Footprint</span><strong id="portBytes">0 bytes (localStorage)</strong></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- STUDY / CODE-ONLY VIEW -->
+    <section id="studyView" class="hidden">
+      <div class="panel">
+        <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0 0 4px;font-size:18px;">Study / Code-Only Reference</h2>
+            <p style="margin:0;font-size:13px;color:var(--muted);">Pure documentation &amp; algorithm snippets — game visuals hidden.</p>
+          </div>
+          <div class="row">
+            <button class="btn sec sm" onclick="copyPortfolioSummary()">Copy Summary</button>
+            <button class="btn sm" onclick="toggleStudyView(false)">Back to Games</button>
+          </div>
+        </div>
+        <div class="arch-grid">
+          <div class="arch-card"><strong>1. Input Layer</strong><br>Normalized keyboard &amp; pointer events scoped with <code>AbortController</code>.</div>
+          <div class="arch-card"><strong>2. Delta-Time Loop</strong><br>Hardware-synced timing with clamped <code>dt</code> and auto-pause on tab hide.</div>
+          <div class="arch-card"><strong>3. Universal Stage</strong><br>Connects to standalone GitHub HTML games and shows 404 when unbuilt.</div>
+          <div class="arch-card"><strong>4. SafeStorage</strong><br>Device-only <code>localStorage</code> guarded with <code>try/catch</code> for Guest/Incognito safety.</div>
+        </div>
+        <div id="studyModulesList"></div>
+      </div>
+    </section>
+
+    <!-- ACTIVE GAME STAGE VIEW -->
+    <section id="stageView" class="hidden">
+      <div class="challenge-bar hidden" id="challengeBar">
+        <span id="challengeStatusText">Challenge Active</span>
+        <div class="row" id="duelControls"></div>
+      </div>
+
+      <div class="stage-wrap" id="stageWrap">
+        <div class="stage-frame" id="stageFrame">
+          <div class="stage-viewport" id="stageViewport">
+            <iframe id="gameIframe" title="Game Viewport" sandbox="allow-scripts allow-same-origin allow-modals allow-forms" allowfullscreen></iframe>
+
+            <div id="notFoundView" class="not-found-box hidden">
+              <div class="not-found-code">404</div>
+              <h2 id="notFoundTitle">Game Not Found</h2>
+              <p id="notFoundMsg">This game file has not been added to the repository yet.</p>
+              <div class="row" style="margin-top:8px;">
+                <button class="btn sm" onclick="goLobby()">Back to Games</button>
+                <button class="btn sec sm" onclick="restartCurrentGame()">Retry</button>
+              </div>
+            </div>
+
+            <!-- Auto-Triggered Challenge Result Overlay -->
+            <div id="challengeOverlay" class="challenge-overlay hidden">
+              <span class="badge ok" id="chalOverlayTag">Challenge Complete</span>
+              <h2 id="chalOverlayTitle">Challenge Won! (+10 Coins)</h2>
+              <p id="chalOverlayDesc"></p>
+              <div class="row" style="justify-content:center;margin-top:6px;">
+                <button class="btn sm" onclick="restartCurrentGame()">Play Again (R)</button>
+                <button class="btn sec sm" onclick="copyCurrentChallengeLink()">Challenge Back</button>
+                <button class="btn sec sm" onclick="dismissChallengeOverlay()">Keep Playing</button>
+                <button class="btn sec sm" onclick="goLobby()">Back to Games</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-bar">
+            <div class="stage-bar-group">
+              <button class="btn sec sm" onclick="goLobby()">&larr; Games</button>
+              <span class="stage-title" id="stageTitle">Game</span>
+              <span class="hud-pill" id="stageStatPill">Ready</span>
+            </div>
+            <div class="stage-bar-group">
+              <button class="btn sm hidden" id="btnLogRound" onclick="openScoreEntry('manual')">Log Score (+Coins)</button>
+              <button class="btn sec sm" onclick="restartCurrentGame()" title="Restart (R)">Restart (R)</button>
+              <button class="btn sec sm" onclick="copyCurrentChallengeLink()" title="Copy Challenge URL">Challenge Link</button>
+              <button class="btn sec sm" onclick="copyShareResult()">Share</button>
+              <button class="btn sec sm" id="btnStageQuests" onclick="toggleSideDrawer('quests')">
+                Quests <span class="ready-dot hidden" id="stageQuestDot">0</span>
+              </button>
+              <button class="btn sec sm" id="btnXray" onclick="toggleSideDrawer('xray')" title="Understanding the Game &amp; CS X-Ray (X)">Guide &amp; X-Ray (X)</button>
+              <button class="btn sec sm" onclick="toggleFullscreen()" title="Fullscreen (F)">Fullscreen</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hidden-Until-Opened Side Drawer -->
+        <aside class="side-drawer hidden" id="sideDrawer">
+          <div id="drawerQuestsPane" class="hidden">
+            <div class="drawer-head">
+              <strong>Active Game &amp; Device Quests</strong>
+              <button class="btn ghost sm" onclick="closeSideDrawer()">Close</button>
+            </div>
+            <div id="stageQuestSpecific" class="list-row" style="border-color:var(--accent);"></div>
+            <div id="stageQuestsList"></div>
+          </div>
+
+          <div id="drawerXrayPane" class="hidden">
+            <div class="drawer-head">
+              <strong>Understanding the Game &amp; X-Ray</strong>
+              <button class="btn ghost sm" onclick="closeSideDrawer()">Close</button>
+            </div>
+            <p id="xrayUnderstand" style="font-size:12.5px;color:var(--muted);margin:0 0 12px;"></p>
+            <div class="metric-grid">
+              <div class="metric-box"><span class="metric-lbl">Frame Rate</span><span class="metric-val" id="xrayFps">60 FPS</span></div>
+              <div class="metric-box"><span class="metric-lbl">Complexity</span><span class="metric-val" id="xrayBigO">O(1)</span></div>
+              <div class="metric-box"><span class="metric-lbl">Aux Space</span><span class="metric-val" id="xraySpace">O(1)</span></div>
+              <div class="metric-box"><span class="metric-lbl">Session</span><span class="metric-val" id="xraySession">0s</span></div>
+            </div>
+            <div style="margin-bottom:12px;">
+              <strong style="font-size:12px;display:block;margin-bottom:6px;">Live Telemetry</strong>
+              <div id="xrayTelemetry" style="font-size:12.5px;color:var(--muted);"></div>
+            </div>
+            <div style="margin-bottom:12px;">
+              <strong style="font-size:12px;display:block;margin-bottom:6px;">How It Works</strong>
+              <ul id="xrayBullets" style="margin:0;padding-left:16px;font-size:12.5px;color:var(--muted);line-height:1.55;"></ul>
+            </div>
+            <div>
+              <div class="row" style="justify-content:space-between;">
+                <strong style="font-size:12px;">Core Algorithm</strong>
+                <button class="btn sec sm" onclick="copyText($('xrayCode').textContent, 'Code copied')">Copy Code</button>
+              </div>
+              <pre class="code-block" id="xrayCode"></pre>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>100% Client-Side Educational CS Arcade &amp; Lab &bull; Saved Locally on This Device &bull; COPPA/FERPA Safe</span>
+    <div class="footer-links">
+      <button class="foot-link" onclick="openModal('termsModal')">Terms &amp; Acceptable School Use</button>
+      <span>&bull;</span>
+      <button class="foot-link" onclick="openIssueModal('bug')">Report an Issue</button>
+      <span>&bull;</span>
+      <button class="foot-link" onclick="openIssueModal('idea')">New Game Idea</button>
+      <span>&bull;</span>
+      <button class="foot-link" style="color:var(--accent);" onclick="jumpToPortfolio()">Portfolio</button>
+      <span>&bull;</span>
+      <a class="foot-link" href="https://github.com/vm-64" target="_blank" rel="noopener noreferrer">Follow @vm-64 on GitHub</a>
+    </div>
+  </footer>
+
+  <!-- Unified Hub Modal (Shop, Quests, Challenge Mode, Audio Lab) -->
+  <div class="modal-bg" id="hubModal" role="dialog" aria-modal="true" aria-labelledby="hubModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="hubModalTitle">Arcade Hub &bull; <span id="hubTokens">15</span> Coins</h2>
+        <button class="btn sec sm" onclick="closeModal('hubModal')">Close</button>
+      </div>
+      <div class="pills" style="margin-bottom:14px;">
+        <button class="pill active" id="hubTabShop" onclick="switchHub('shop')">Shop</button>
+        <button class="pill" id="hubTabQuests" onclick="switchHub('quests')">Quests &amp; How to Earn</button>
+        <button class="pill" id="hubTabChallenge" onclick="switchHub('challenge')">Challenge Mode</button>
+        <button class="pill" id="hubTabAudio" onclick="switchHub('audio')">Audio Lab</button>
+      </div>
+
+      <div id="hubPaneShop">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+          <div class="pills" id="shopFilterPills">
+            <button class="pill active" data-shopcat="all">All (42)</button>
+            <button class="pill" data-shopcat="accent">Colors</button>
+            <button class="pill" data-shopcat="card">Cards</button>
+            <button class="pill" data-shopcat="backdrop">Backdrops</button>
+            <button class="pill" data-shopcat="stage">Frames</button>
+            <button class="pill" data-shopcat="sound">Synths</button>
+            <button class="pill" data-shopcat="celebrate">Victory</button>
+            <button class="pill" data-shopcat="flair">Tags</button>
+          </div>
+          <button class="btn sec sm" onclick="switchHub('quests')">Earn Coins</button>
+        </div>
+        <div class="shop-grid" id="shopGrid"></div>
+      </div>
+
+      <div id="hubPaneQuests" class="hidden">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+          <span style="font-size:13px;color:var(--muted);">Everything saves automatically on this device—no login required.</span>
+          <button class="btn sm" id="btnDailyTokens" onclick="claimDailyTokens()">Claim Daily +10</button>
+        </div>
+        <div class="earn-strip">
+          <div><strong>Finish Any Game</strong><br><span style="color:var(--muted);">+10 first clear, +3 replays</span></div>
+          <div><strong>New Personal Best</strong><br><span style="color:var(--muted);">+5 Bonus Coins</span></div>
+          <div><strong>Win a Challenge</strong><br><span style="color:var(--muted);">+10 Coins (auto-ends!)</span></div>
+          <div><strong>Daily Check-In</strong><br><span style="color:var(--muted);">+10 Coins daily</span></div>
+        </div>
+        <div id="hubQuestsList"></div>
+      </div>
+
+      <div id="hubPaneChallenge" class="hidden">
+        <div class="arch-card" style="margin-bottom:12px;">
+          <strong>1. Challenge a Friend (Auto-Ends &amp; +10 Coins)</strong>
+          <p style="margin:4px 0 8px;color:var(--muted);">Pick a game and target (e.g., <code>2</code> streak in Coin Flip). As soon as your friend reaches the target, the challenge ends automatically and awards +10 Coins.</p>
+          <div class="row">
+            <select id="chalGameSelect" class="select-input" style="flex:1;min-width:140px;" onchange="onChallengeGameChange()" aria-label="Select challenge game"></select>
+            <label for="chalTargetInput" style="font-size:12px;color:var(--muted);">Target:</label>
+            <input id="chalTargetInput" class="search-input" type="number" style="width:82px;" value="2">
+            <button class="btn sm" onclick="copyChallengeLink()">Copy Link</button>
+            <button class="btn sec sm" onclick="testChallengeNow()">Test Now</button>
+          </div>
+        </div>
+        <div class="arch-card" style="margin-bottom:12px;">
+          <strong>2. Local 2-Player Pass-and-Play Duel (+10 Coins to Winner)</strong>
+          <p style="margin:4px 0 8px;color:var(--muted);">Play back-to-back on the same Chromebook/laptop using the exact same seed.</p>
+          <div class="row">
+            <input id="p1Input" class="search-input" style="flex:1;min-width:100px;" placeholder="Player 1" value="Player 1">
+            <input id="p2Input" class="search-input" style="flex:1;min-width:100px;" placeholder="Player 2" value="Player 2">
+            <button class="btn sm" onclick="startPassAndPlay()">Start Duel</button>
+          </div>
+        </div>
+        <strong style="font-size:13px;display:block;margin-bottom:6px;">Solo Benchmark Rivals</strong>
+        <div id="benchmarkList"></div>
+      </div>
+
+      <div id="hubPaneAudio" class="hidden">
+        <p style="font-size:13px;color:var(--muted);margin-top:0;">Zero external audio files. Synthesizes Web Audio tones locally and starts muted by default.</p>
+        <div class="arch-grid">
+          <div class="arch-card">
+            <label for="labWave" style="display:block;font-weight:600;margin-bottom:6px;">Waveform</label>
+            <select id="labWave" class="select-input" style="width:100%;">
+              <option value="triangle">Triangle (Warm)</option>
+              <option value="sine">Sine (Soft)</option>
+              <option value="square">Square (Chiptune)</option>
+              <option value="sawtooth">Sawtooth (Bright)</option>
+            </select>
+          </div>
+          <div class="arch-card">
+            <label for="labFreq" style="display:block;font-weight:600;margin-bottom:6px;">Frequency: <span id="labFreqVal">440</span> Hz</label>
+            <input id="labFreq" type="range" min="160" max="960" value="440" style="width:100%;" oninput="$('labFreqVal').textContent=this.value">
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn sm" onclick="testAudioLab(false)">Play Note</button>
+          <button class="btn sec sm" onclick="testAudioLab(true)">Play Triad Chord</button>
+          <button class="btn sec sm" onclick="toggleMute()">Toggle Mute (M)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clean Inline Score Entry Modal -->
+  <div class="modal-bg" id="scoreEntryModal" role="dialog" aria-modal="true" aria-labelledby="scoreModalTitle">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-head">
+        <h2 id="scoreModalTitle">Log Round Score</h2>
+        <button class="btn sec sm" onclick="closeModal('scoreEntryModal')">Cancel</button>
+      </div>
+      <p id="scoreModalPrompt" style="font-size:13px;color:var(--muted);margin-top:0;"></p>
+      <input id="scoreModalInput" class="search-input" type="number" step="any" style="margin-bottom:12px;">
+      <div class="row" style="justify-content:flex-end;">
+        <button class="btn sec sm" onclick="closeModal('scoreEntryModal')">Cancel</button>
+        <button class="btn sm" onclick="submitScoreEntry()">Save Score</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clean Reset Confirmation Modal (Replaces native confirm) -->
+  <div class="modal-bg" id="resetConfirmModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-head">
+        <h2 id="resetModalTitle">Reset Device Data?</h2>
+        <button class="btn sec sm" onclick="closeModal('resetConfirmModal')">Cancel</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:0;">This clears all locally saved scores, Coins, quests, and Shop unlocks on this device. This cannot be undone.</p>
+      <div class="row" style="justify-content:flex-end;">
+        <button class="btn sec sm" onclick="closeModal('resetConfirmModal')">Cancel</button>
+        <button class="btn sm" style="background:var(--danger);" onclick="confirmResetSaveData()">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Docs & Save Modal -->
+  <div class="modal-bg" id="docsModal" role="dialog" aria-modal="true" aria-labelledby="docsModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="docsModalTitle">Device Save &amp; Documentation</h2>
+        <button class="btn sec sm" onclick="closeModal('docsModal')">Close</button>
+      </div>
+      <div class="list-row" style="margin-bottom:12px;">
+        <span><strong>Device Save Active:</strong> All scores, Coins, quests, and Shop unlocks save automatically on this device's browser—even when you close and reopen the page.</span>
+      </div>
+      <div class="row" style="margin-bottom:14px;">
+        <button class="btn sm" onclick="closeModal('docsModal');toggleStudyView(true);">Open Study / Code-Only View</button>
+        <button class="btn sec sm" onclick="closeModal('docsModal');jumpToPortfolio();">Jump to Portfolio</button>
+      </div>
+      <div style="padding-top:12px;border-top:1px solid var(--border);">
+        <strong style="font-size:13px;display:block;margin-bottom:8px;">Transfer or Backup Save (.json)</strong>
+        <div class="row">
+          <button class="btn sec sm" onclick="exportSaveJson()">Export Save (.json)</button>
+          <button class="btn sec sm" onclick="$('importFileInput').click()">Import Save (.json)</button>
+          <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" onchange="importSaveJson(event)">
+          <button class="btn sec sm" style="color:var(--danger);" onclick="closeModal('docsModal');openModal('resetConfirmModal');">Reset Device Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terms & Acceptable School Use Modal -->
+  <div class="modal-bg" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="termsModalTitle">Terms &amp; Acceptable School Use</h2>
+        <button class="btn sec sm" onclick="closeModal('termsModal')">Close</button>
+      </div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.6;">
+        <p><strong style="color:var(--text);">1. Educational Purpose:</strong> Created by Computer Science student Vaibhav Madhurakavi (@vm-64) to showcase algorithms, probability, combinatorics, and zero-server client engineering.</p>
+        <p><strong style="color:var(--text);">2. Acceptable School Use:</strong> Designed for non-instructional free time, CS exploration, or teacher-approved breaks. Audio starts muted by default, and the <em>Study / Code-Only</em> view displays documentation without game visuals.</p>
+        <p><strong style="color:var(--text);">3. Device-Only Privacy (COPPA / FERPA Safe):</strong> Zero logins, zero servers, zero cookies, and zero analytics. All progress is stored exclusively on your local device and can be cleared anytime under <em>Docs &rarr; Reset Device Data</em>.</p>
+        <p style="margin-bottom:0;"><strong style="color:var(--text);">4. Open Source:</strong> Provided as-is for personal and educational use via GitHub.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report an Issue / New Game Idea Modal -->
+  <div class="modal-bg" id="issueModal" role="dialog" aria-modal="true" aria-labelledby="issueModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="issueModalTitle">Report an Issue or Suggest a New Game</h2>
+        <button class="btn sec sm" onclick="closeModal('issueModal')">Close</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="row">
+          <button class="pill active" id="issueTabBug" onclick="switchIssueMode('bug')">Report an Issue</button>
+          <button class="pill" id="issueTabIdea" onclick="switchIssueMode('idea')">New Game Idea</button>
+        </div>
+        <label for="issueTitleInput" style="font-size:12.5px;font-weight:600;">Summary</label>
+        <input id="issueTitleInput" class="search-input" placeholder="e.g., Score didn't update in Coin Flip">
+        <label for="issueBodyInput" style="font-size:12.5px;font-weight:600;">Details</label>
+        <textarea id="issueBodyInput" class="search-input" style="height:110px;padding:10px 12px;resize:vertical;" placeholder="Describe what happened or share your new game idea..."></textarea>
+        <div class="row" style="justify-content:flex-end;margin-top:4px;">
+          <button class="btn sec sm" onclick="copyIssueText()">Copy Details</button>
+          <a id="githubIssueLink" class="btn sm" href="https://github.com/vm-64/play-js-games/issues/new" target="_blank" rel="noopener noreferrer">Open on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+
+    const STORE_KEY = "playJsGames_v6";
+    const PREV_KEYS = ["playJsGames_v5", "playJsGames_v4"];
+    const BASE_URL = location.href.split("#")[0].split("?")[0];
+    const IS_OWN_HOST = ["vm-64.github.io", "localhost", "127.0.0.1"].includes(location.hostname);
+    const GAME_BASE = IS_OWN_HOST ? "./" : "https://vm-64.github.io/play-js-games/";
+    const EXPECTED_ORIGIN = IS_OWN_HOST ? (location.origin === "null" ? "*" : location.origin) : "https://vm-64.github.io";
+    const $ = id => document.getElementById(id);
+
+    const SafeStorage = {
+      mem: {},
+      get(k) { try { return localStorage.getItem(k); } catch (e) { return this.mem[k] || null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch (e) { this.mem[k] = v; } }
+    };
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    }
+
+    function defaultState() {
+      return {
+        theme: "slate",
+        tokens: 15,
+        lastDaily: "",
+        unlockedShop: ["acc_default", "card_minimal", "bg_default", "stage_standard", "snd_triangle", "cel_clean", "flair_none"],
+        equipped: { accent: "default", card: "minimal", backdrop: "default", stage: "standard", sound: "triangle", celebrate: "clean", flair: "" },
+        claimedQuests: [],
+        usedInspector: false,
+        favorites: [],
+        bestScores: {},
+        completed: {},
+        challengeWins: 0,
+        lastPlayed: "guess-number"
+      };
+    }
+
+    let state = (() => {
+      const def = defaultState();
+      try {
+        let raw = SafeStorage.get(STORE_KEY);
+        if (!raw) {
+          for (const pk of PREV_KEYS) { raw = SafeStorage.get(pk); if (raw) break; }
+        }
+        if (!raw) return def;
+        const p = JSON.parse(raw);
+        if (!p || typeof p !== "object") return def;
+        return {
+          theme: ["slate", "light", "ut"].includes(p.theme) ? p.theme : "slate",
+          tokens: Number.isFinite(Number(p.tokens)) ? Math.max(0, Math.floor(Number(p.tokens))) : 15,
+          lastDaily: typeof p.lastDaily === "string" ? p.lastDaily : "",
+          unlockedShop: Array.isArray(p.unlockedShop) ? [...new Set([...def.unlockedShop, ...p.unlockedShop])] : def.unlockedShop,
+          equipped: Object.assign(def.equipped, p.equipped && typeof p.equipped === "object" ? p.equipped : {}),
+          claimedQuests: Array.isArray(p.claimedQuests) ? p.claimedQuests : [],
+          usedInspector: !!p.usedInspector,
+          favorites: Array.isArray(p.favorites) ? p.favorites : [],
+          bestScores: p.bestScores && typeof p.bestScores === "object" ? p.bestScores : {},
+          completed: p.completed && typeof p.completed === "object" ? p.completed : {},
+          challengeWins: Number(p.challengeWins) || 0,
+          lastPlayed: typeof p.lastPlayed === "string" ? p.lastPlayed : "guess-number"
+        };
+      } catch (e) {
+        return def;
+      }
+    })();
+
+    function saveState() {
+      SafeStorage.set(STORE_KEY, JSON.stringify(state));
+    }
+
+    const AudioFX = {
+      ctx: null,
+      muted: true,
+      play(kind) {
+        if (this.muted) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!this.ctx) this.ctx = new AC();
+        if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+        const jitter = 0.96 + Math.random() * 0.08;
+        const snd = state.equipped.sound || "triangle";
+        const wave = snd === "bell" ? "sine" : snd === "pulse" ? "square" : snd;
+        const presets = {
+          tap: { f: 440, d: 0.06, v: 0.05 },
+          flip: { f: 520, d: 0.08, v: 0.05 },
+          narrow: { f: 580, d: 0.07, v: 0.045 },
+          win: { f: snd === "bell" ? 880 : 660, d: 0.18, v: 0.07 },
+          duelVictory: { f: snd === "pulse" ? 392 : 784, d: 0.25, v: 0.075 }
+        };
+        const p = presets[kind] || presets.tap;
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(p.f * jitter, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(p.v, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + p.d + 0.06);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + p.d + 0.08);
+          osc.onended = () => { osc.disconnect(); gain.disconnect(); };
+        } catch (e) {}
+      }
+    };
+
+    const GAMES = [
+      {
+        id: "guess-number",
+        file: "guess-number.html",
+        pending: false,
+        title: "Guess The Number",
+        category: "Algorithms",
+        colorVar: "var(--cat-alg)",
+        bigO: "O(log N)",
+        spaceO: "O(1)",
+        lowWins: true,
+        defaultTarget: 7,
+        unit: "guesses",
+        gameQuest: "Game Quest: Solve in <= 7 guesses for Algorithmic Precision (+15 Coins)",
+        description: "Binary search deduction game: bisect the number range using high/low clues.",
+        understanding: "Pick a midpoint between the lowest and highest possible numbers. Each High/Low hint eliminates half of the remaining range, guaranteeing a solution in at most 7 guesses for 1–100.",
+        rivals: [
+          { name: "Novice Bot", score: 12 },
+          { name: "Optimal Algorithm", score: 7 },
+          { name: "Creator (@vm-64)", score: 5 }
+        ],
+        bullets: [
+          "Models a sorted range [1, N] searched via midpoint bisection.",
+          "Each high/low clue cuts the remaining candidates in half.",
+          "Optimal play finishes in at most ceil(log2(N)) attempts."
+        ],
+        codeSnippet: `// Binary Search Midpoint Deduction — O(log N)\nfunction optimalGuess(low, high) {\n  return Math.floor((low + high) / 2);\n}`
+      },
+      {
+        id: "coin-flip",
+        file: "coin-flip.html",
+        pending: false,
+        title: "Coin Flip",
+        category: "Probability",
+        colorVar: "var(--cat-prob)",
+        bigO: "O(1)",
+        spaceO: "O(1)",
+        lowWins: false,
+        defaultTarget: 2,
+        unit: "streak",
+        gameQuest: "Game Quest: Build a 3+ streak to unlock Algorithmic Precision (+15 Coins)",
+        description: "Independent Bernoulli trials: predict Heads or Tails to extend your streak.",
+        understanding: "Every flip is an independent 50/50 trial (memoryless). Getting a k-flip streak has probability (1/2)^k, demonstrating how quickly consecutive odds shrink.",
+        rivals: [
+          { name: "Novice Bot", score: 2 },
+          { name: "Optimal Algorithm", score: 4 },
+          { name: "Creator (@vm-64)", score: 6 }
+        ],
+        bullets: [
+          "Each flip is an independent Bernoulli(p = 0.5) trial.",
+          "Probability of a k-win streak is (0.5)^k.",
+          "Empirical win rate converges toward 50% over time."
+        ],
+        codeSnippet: `// Independent Bernoulli Trial — O(1)\nfunction flipCoin(rng = Math.random) {\n  return rng() < 0.5 ? "Heads" : "Tails";\n}`
+      },
+      {
+        id: "guess-password",
+        file: "guess-password.html",
+        pending: false,
+        title: "Guess The Password",
+        category: "Combinatorics",
+        colorVar: "var(--cat-comb)",
+        bigO: "O(|Σ|^L)",
+        spaceO: "O(1)",
+        lowWins: true,
+        defaultTarget: 8,
+        unit: "attempts",
+        gameQuest: "Game Quest: Finish the puzzle to advance Full Playable Trio (+20 Coins)",
+        description: "Combinatorics puzzle demonstrating search-space size and probability odds.",
+        understanding: "Demonstrates why password security scales exponentially: with |Σ| characters and length L, total combinations equal |Σ|^L, making brute-force guessing astronomically harder.",
+        rivals: [
+          { name: "Novice Bot", score: 15 },
+          { name: "Optimal Algorithm", score: 8 },
+          { name: "Creator (@vm-64)", score: 5 }
+        ],
+        bullets: [
+          "Total combinations scale exponentially as |Σ|^L.",
+          "Illustrates why character-set size expands brute-force cost.",
+          "Tracks each tested attempt against the permutation space."
+        ],
+        codeSnippet: `// Search-Space Combinatorics — O(|Σ|^L)\nfunction searchSpace(alphabetSize, length) {\n  return BigInt(alphabetSize) ** BigInt(length);\n}`
+      },
+      {
+        id: "free-draw",
+        file: "free-draw.html",
+        pending: true,
+        title: "Free Draw",
+        category: "Canvas",
+        colorVar: "var(--cat-can)",
+        bigO: "O(W × H)",
+        spaceO: "O(W × H)",
+        lowWins: false,
+        defaultTarget: 75,
+        unit: "score",
+        gameQuest: "Pending Module: Auto-activates once free-draw.html is added to GitHub",
+        description: "Interactive HTML5 Canvas sketching board.",
+        pendingDesc: "Sketching board module (shows 404 until free-draw.html is added to the repo).",
+        understanding: "Captures pointer stroke paths onto a 2D HTML5 Canvas and scans pixel RGBA matrices in O(W × H) time to analyze stroke coverage and color variety.",
+        rivals: [
+          { name: "Novice Bot", score: 40 },
+          { name: "Optimal Algorithm", score: 75 },
+          { name: "Creator (@vm-64)", score: 86 }
+        ],
+        bullets: [
+          "Loads free-draw.html automatically once present in the repository.",
+          "Displays a clean 404 Not Found state until the file exists.",
+          "Designed for 2D Canvas stroke capture and pixel matrix analysis."
+        ],
+        codeSnippet: `// Single-Pass Canvas Pixel Scan — O(W × H)\nfunction countPaintedPixels(imageData) {\n  let painted = 0;\n  for (let i = 0; i < imageData.data.length; i += 4) painted++;\n  return painted;\n}`
+      },
+      {
+        id: "cookie-clicker",
+        file: "cookie-clicker.html",
+        pending: true,
+        title: "Cookie Clicker",
+        category: "Simulation",
+        colorVar: "var(--cat-sim)",
+        bigO: "O(1) / tick",
+        spaceO: "O(1)",
+        lowWins: false,
+        defaultTarget: 250,
+        unit: "cookies",
+        gameQuest: "Pending Module: Auto-activates once cookie-clicker.html is added to GitHub",
+        description: "Incremental resource & upgrade simulation.",
+        pendingDesc: "Incremental clicker module (shows 404 until cookie-clicker.html is added to the repo).",
+        understanding: "Models exponential resource growth using delta-time (dt) frame pacing so automated upgrades produce identical output on 60Hz and 144Hz monitors.",
+        rivals: [
+          { name: "Novice Bot", score: 50 },
+          { name: "Optimal Algorithm", score: 250 },
+          { name: "Creator (@vm-64)", score: 600 }
+        ],
+        bullets: [
+          "Loads cookie-clicker.html automatically once present in the repository.",
+          "Displays a clean 404 Not Found state until the file exists.",
+          "Uses delta-time (dt) accumulation for frame-rate independent upgrades."
+        ],
+        codeSnippet: `// Delta-Time Resource Tick — O(1)\nfunction updateProduction(total, ratePerSec, dt) {\n  return total + ratePerSec * Math.min(0.05, dt);\n}`
+      }
+    ];
+
+    // 42 Clean Shop Items Across 7 Categories
+    const SHOP_ITEMS = [
+      // Accent Colors (10)
+      { id: "acc_default", cat: "accent", val: "default", name: "Default Accent", desc: "Matches your base theme", cost: 0, color: "#3b82f6" },
+      { id: "acc_emerald", cat: "accent", val: "emerald", name: "Emerald Mint", desc: "Fresh emerald & cyan highlights", cost: 10, color: "#10b981" },
+      { id: "acc_teal", cat: "accent", val: "teal", name: "Ocean Teal", desc: "Calm deep teal & sky highlights", cost: 12, color: "#0d9488" },
+      { id: "acc_cyan", cat: "accent", val: "cyan", name: "Sky Cyan", desc: "Crisp sky blue & electric cyan", cost: 12, color: "#06b6d4" },
+      { id: "acc_indigo", cat: "accent", val: "indigo", name: "Indigo Night", desc: "Clean royal indigo palette", cost: 14, color: "#6366f1" },
+      { id: "acc_violet", cat: "accent", val: "violet", name: "Violet Dusk", desc: "Rich violet & plum highlights", cost: 15, color: "#8b5cf6" },
+      { id: "acc_burnt", cat: "accent", val: "burnt", name: "UT Burnt Orange", desc: "Burnt orange & warm amber", cost: 15, color: "#bf5700" },
+      { id: "acc_rose", cat: "accent", val: "rose", name: "Rose Coral", desc: "Warm coral & sunset orange", cost: 20, color: "#f43f5e" },
+      { id: "acc_crimson", cat: "accent", val: "crimson", name: "Crimson Plum", desc: "Bold ruby & violet gradient", cost: 22, color: "#e11d48" },
+      { id: "acc_amber", cat: "accent", val: "amber", name: "Amber Gold", desc: "Warm gold studio palette", cost: 25, color: "#d97706" },
+
+      // Card Styles (7)
+      { id: "card_minimal", cat: "card", val: "minimal", name: "Clean Minimal Cards", desc: "Crisp category top border", cost: 0 },
+      { id: "card_tinted", cat: "card", val: "tinted", name: "Soft Tinted Cards", desc: "Subtle color wash per category", cost: 10 },
+      { id: "card_leftbar", cat: "card", val: "leftbar", name: "Left Accent Stripe", desc: "Editorial side-stripe card look", cost: 12 },
+      { id: "card_double", cat: "card", val: "double", name: "Double-Trim Cards", desc: "Inner subtle accent hairline", cost: 15 },
+      { id: "card_mono", cat: "card", val: "mono", name: "Crisp Mono Outline", desc: "Minimal monochrome card borders", cost: 16 },
+      { id: "card_glow", cat: "card", val: "glow", name: "Soft Ambient Cards", desc: "Gentle tinted card shadow", cost: 20 },
+      { id: "card_blueprint", cat: "card", val: "blueprint", name: "Blueprint Grid Cards", desc: "Engineering grid card banners", cost: 25 },
+
+      // Backdrops (5)
+      { id: "bg_default", cat: "backdrop", val: "default", name: "Soft Radial", desc: "Gentle top color wash", cost: 0 },
+      { id: "bg_flat", cat: "backdrop", val: "flat", name: "Pure Flat Canvas", desc: "Zero gradient distraction-free", cost: 8 },
+      { id: "bg_dots", cat: "backdrop", val: "dots", name: "Subtle Dot Matrix", desc: "Minimal grid dots backdrop", cost: 12 },
+      { id: "bg_diagonal", cat: "backdrop", val: "diagonal", name: "Diagonal Draft Lines", desc: "Ultra-faint engineering lines", cost: 15 },
+      { id: "bg_aurora", cat: "backdrop", val: "aurora", name: "Dual Color Wash", desc: "Deeper dual-tone top gradient", cost: 18 },
+
+      // Stage Frames (5)
+      { id: "stage_standard", cat: "stage", val: "standard", name: "Standard Stage", desc: "Neutral 1px stage border", cost: 0 },
+      { id: "stage_flat", cat: "stage", val: "flat", name: "Flat Sharp Frame", desc: "Crisp 6px radius minimal frame", cost: 10 },
+      { id: "stage_studio", cat: "stage", val: "studio", name: "Studio Depth Frame", desc: "Soft elevation around game", cost: 15 },
+      { id: "stage_accent", cat: "stage", val: "accent", name: "Accent Trim Frame", desc: "2px accent border on stage", cost: 20 },
+      { id: "stage_cinema", cat: "stage", val: "cinema", name: "Cinema Rounded Frame", desc: "Extra-rounded secondary trim", cost: 22 },
+
+      // Sound Synths (5)
+      { id: "snd_triangle", cat: "sound", val: "triangle", name: "Warm Triangle Synth", desc: "Soft acoustic-like tone", cost: 0 },
+      { id: "snd_sine", cat: "sound", val: "sine", name: "Pure Sine Synth", desc: "Ultra-soft minimal tone", cost: 10 },
+      { id: "snd_square", cat: "sound", val: "square", name: "Retro 8-Bit Synth", desc: "Classic chiptune square wave", cost: 15 },
+      { id: "snd_sawtooth", cat: "sound", val: "sawtooth", name: "Bright Saw Synth", desc: "Crisp harmonic synth lead", cost: 18 },
+      { id: "snd_bell", cat: "sound", val: "bell", name: "High Chime Synth", desc: "Bright crystal bell win tone", cost: 20 },
+
+      // Victory Styles (3)
+      { id: "cel_clean", cat: "celebrate", val: "clean", name: "Clean Victory Card", desc: "Simple minimal challenge overlay", cost: 0 },
+      { id: "cel_pulse", cat: "celebrate", val: "pulse", name: "Emerald Ring Victory", desc: "Crisp green border highlight on win", cost: 12 },
+      { id: "cel_champ", cat: "celebrate", val: "champ", name: "Champion Banner Tag", desc: "Shows [Champion] on challenge wins", cost: 20 },
+
+      // Device Header Tags (7)
+      { id: "flair_none", cat: "flair", val: "", name: "No Header Tag", desc: "Clean minimal navbar", cost: 0 },
+      { id: "flair_exp", cat: "flair", val: "Explorer", name: "Tag: Explorer", desc: "Subtle badge next to brand", cost: 10 },
+      { id: "flair_coder", cat: "flair", val: "Coder", name: "Tag: Coder", desc: "Clean builder badge", cost: 14 },
+      { id: "flair_alg", cat: "flair", val: "Algorithmist", name: "Tag: Algorithmist", desc: "CS badge next to brand", cost: 18 },
+      { id: "flair_speed", cat: "flair", val: "Speedrunner", name: "Tag: Speedrunner", desc: "Challenge solver tag", cost: 22 },
+      { id: "flair_ut", cat: "flair", val: "Longhorn CS", name: "Tag: Longhorn CS", desc: "Show UT CS spirit in navbar", cost: 25 },
+      { id: "flair_arch", cat: "flair", val: "Architect", name: "Tag: Architect", desc: "Master builder header badge", cost: 35 }
+    ];
+
+    const SPOTLIGHTS = [
+      {
+        tag: "Feature 1 / 5 • Instant Challenge Mode",
+        title: "Challenge Friends — Auto-Ends for +10 Coins",
+        desc: "Set a target (like 2 in a row in Coin Flip) and share the link. As soon as someone hits the target, the challenge ends automatically and awards +10 Coins.",
+        ctaText: "Open Challenge Mode",
+        action: () => openHub("challenge"),
+        github: false
+      },
+      {
+        tag: "Feature 2 / 5 • Quests & Rewards",
+        title: "Earn Coins via Quests — Saved on This Device",
+        desc: "No login needed. Complete games, beat personal bests, and finish quests automatically saved on your device to earn Coins.",
+        ctaText: "View Quests",
+        action: () => openHub("quests"),
+        github: false
+      },
+      {
+        tag: "Feature 3 / 5 • Studio Shop (42 Items)",
+        title: "Customize Your Arcade in the Shop",
+        desc: "Spend Coins on 42 clean cosmetics: Accent Palettes, Card Styles, Backdrops, Stage Frames, Synth Waves, Victory Styles, and Device Tags.",
+        ctaText: "Open Shop",
+        action: () => openHub("shop"),
+        github: false
+      },
+      {
+        tag: "Feature 4 / 5 • Portfolio & Game Guides",
+        title: "Understanding the Games & CS Portfolio",
+        desc: "Scroll to the bottom Portfolio area (or click Guide & X-Ray in any game) to view plain-English game breakdowns and architecture notes.",
+        ctaText: "View Portfolio",
+        action: () => jumpToPortfolio(),
+        github: false
+      },
+      {
+        tag: "Feature 5 / 5 • Open Source",
+        title: "Follow @vm-64 on GitHub",
+        desc: "Inspect the pure Vanilla JS source code, star the repository, report bugs, or suggest a new mini-game idea directly on GitHub.",
+        ctaText: "Suggest a Game Idea",
+        action: () => openIssueModal("idea"),
+        github: true
+      }
+    ];
+
+    let spotIdx = 0;
+    let spotTimer = null;
+    let activeCategory = "all";
+    let activeShopCat = "all";
+    let currentGame = null;
+    let gameAbort = null;
+    let activeDrawer = null;
+    let sessionSeconds = 0;
+    let sessionTimer = null;
+    let iframePoll = null;
+    let activeSeed = null;
+    let incomingChallenge = null; // { gameId, seed, target, resolved, won }
+    let duelState = null;
+    let liveTelemetry = { attempts: 0, lastEvent: "Idle", score: null };
+    let availabilityMap = { "guess-number": true, "coin-flip": true, "guess-password": true, "free-draw": false, "cookie-clicker": false };
+    let scoreEntryContext = null;
+
+    function getGameUrl(game) { return GAME_BASE + game.file; }
+
+    function jumpToPortfolio() {
+      if (currentGame || !$("studyView").classList.contains("hidden")) goLobby();
+      setTimeout(() => { $("portfolioSection")?.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+    }
+
+    function getQuests() {
+      const doneCount = GAMES.filter(g => state.completed[g.id]).length;
+      const shopBought = Math.max(0, state.unlockedShop.length - 7);
+      const gnBest = parseFloat(state.bestScores["guess-number"]);
+      const cfBest = parseFloat(state.bestScores["coin-flip"]);
+      return [
+        { id: "q_first", title: "First Boot", desc: "Complete or score in any playable game", reward: 10, prog: Math.min(1, doneCount), target: 1 },
+        { id: "q_trio", title: "Full Playable Trio", desc: "Play Guess Number, Coin Flip & Password", reward: 20, prog: Math.min(3, doneCount), target: 3 },
+        { id: "q_xray", title: "Code Inspector", desc: "Open Guide & X-Ray or Study View", reward: 10, prog: state.usedInspector ? 1 : 0, target: 1 },
+        { id: "q_opt", title: "Algorithmic Precision", desc: "Solve Guess Number in <= 7 guesses OR Coin Flip 3+ streak", reward: 15, prog: ((!isNaN(gnBest) && gnBest <= 7) || (!isNaN(cfBest) && cfBest >= 3)) ? 1 : 0, target: 1 },
+        { id: "q_chal", title: "Challenger", desc: "Win a Challenge or Rival Target", reward: 20, prog: Math.min(1, state.challengeWins), target: 1 },
+        { id: "q_shop", title: "Studio Collector", desc: "Unlock 2 items in the Cosmetics Shop", reward: 15, prog: Math.min(2, shopBought), target: 2 }
+      ];
+    }
+
+    function getReadyUnclaimedCount() {
+      return getQuests().filter(q => q.prog >= q.target && !state.claimedQuests.includes(q.id)).length;
+    }
+
+    function applyAppearance() {
+      document.body.setAttribute("data-theme", state.theme);
+      document.body.setAttribute("data-accent", state.equipped.accent || "default");
+      document.body.setAttribute("data-cardstyle", state.equipped.card || "minimal");
+      document.body.setAttribute("data-backdrop", state.equipped.backdrop || "default");
+      document.body.setAttribute("data-stageframe", state.equipped.stage || "standard");
+
+      if ($("themeSelect")) $("themeSelect").value = state.theme;
+      if ($("navTokens")) $("navTokens").textContent = state.tokens;
+      if ($("hubTokens")) $("hubTokens").textContent = state.tokens;
+
+      const readyQ = getReadyUnclaimedCount();
+      ["navQuestDot", "stageQuestDot"].forEach(id => {
+        const el = $(id);
+        if (!el) return;
+        el.textContent = readyQ;
+        el.classList.toggle("hidden", readyQ === 0);
+      });
+
+      const flair = state.equipped.flair || "";
+      const flairEl = $("navFlairTag");
+      if (flairEl) { flairEl.textContent = flair; flairEl.classList.toggle("hidden", !flair); }
+
+      const dailyBtn = $("btnDailyTokens");
+      if (dailyBtn) {
+        const claimed = state.lastDaily === todayKey();
+        dailyBtn.disabled = claimed;
+        dailyBtn.textContent = claimed ? "Daily Claimed" : "Claim Daily +10";
+      }
+
+      if ($("portBytes")) {
+        const raw = SafeStorage.get(STORE_KEY) || "";
+        $("portBytes").textContent = `${new Blob([raw]).size} bytes (localStorage)`;
+      }
+    }
+
+    function setTheme(t) { state.theme = t; saveState(); applyAppearance(); }
+
+    function addTokens(amt, reason) {
+      state.tokens += amt;
+      saveState(); applyAppearance();
+      if (reason) showToast(`${reason} (+${amt} Coins)`);
+    }
+
+    function claimDailyTokens() {
+      if (state.lastDaily === todayKey()) return;
+      state.lastDaily = todayKey();
+      addTokens(10, "Daily Check-In");
+    }
+
+    function toggleMute() {
+      AudioFX.muted = !AudioFX.muted;
+      const btn = $("btnMute");
+      btn.textContent = AudioFX.muted ? "Muted (M)" : "Sound On (M)";
+      btn.classList.toggle("active", !AudioFX.muted);
+      if (!AudioFX.muted) AudioFX.play("tap");
+    }
+
+    function testAudioLab(chord) {
+      if (AudioFX.muted) toggleMute();
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { showToast("Web Audio unavailable."); return; }
+      if (!AudioFX.ctx) AudioFX.ctx = new AC();
+      if (AudioFX.ctx.state === "suspended") AudioFX.ctx.resume().catch(() => {});
+      const wave = $("labWave").value;
+      const freq = Number($("labFreq").value);
+      (chord ? [freq, freq * 1.25, freq * 1.5] : [freq]).forEach(f => {
+        const now = AudioFX.ctx.currentTime;
+        const osc = AudioFX.ctx.createOscillator();
+        const gain = AudioFX.ctx.createGain();
+        osc.type = wave; osc.frequency.setValueAtTime(f, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.06, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+        osc.connect(gain); gain.connect(AudioFX.ctx.destination);
+        osc.start(now); osc.stop(now + 0.32);
+        osc.onended = () => { osc.disconnect(); gain.disconnect(); };
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $("toast"); el.textContent = msg; el.classList.add("show");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function copyText(txt, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(msg)).catch(() => showToast(msg));
+      } else {
+        const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta); showToast(msg);
+      }
+    }
+
+    function renderSpotlight() {
+      const s = SPOTLIGHTS[spotIdx];
+      $("spotTag").textContent = s.tag;
+      $("spotTitle").textContent = s.title;
+      $("spotDesc").textContent = s.desc;
+      $("spotCtaBtn").textContent = s.ctaText;
+      $("spotCtaLink").classList.toggle("hidden", !s.github);
+
+      const dots = $("spotDots"); dots.innerHTML = "";
+      SPOTLIGHTS.forEach((_, i) => {
+        const b = document.createElement("button");
+        b.className = "dot-btn" + (i === spotIdx ? " active" : "");
+        b.setAttribute("aria-label", `Slide ${i + 1}`);
+        b.onclick = () => { spotIdx = i; renderSpotlight(); resetSpotTimer(); };
+        dots.appendChild(b);
+      });
+    }
+    function runSpotAction() { SPOTLIGHTS[spotIdx].action(); }
+    function stepSpotlight(dir) { spotIdx = (spotIdx + dir + SPOTLIGHTS.length) % SPOTLIGHTS.length; renderSpotlight(); resetSpotTimer(); }
+    function resetSpotTimer() {
+      clearInterval(spotTimer);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      spotTimer = setInterval(() => {
+        if (!currentGame && !openModalEl && !$("lobbyView").classList.contains("hidden") && !document.hidden) {
+          spotIdx = (spotIdx + 1) % SPOTLIGHTS.length;
+          renderSpotlight();
+        }
+      }, 6500);
+    }
+
+    async function checkGameExists(game) {
+      const url = getGameUrl(game);
+      if (location.protocol === "file:" && !url.startsWith("http")) {
+        const ok = !game.pending;
+        availabilityMap[game.id] = ok;
+        return ok;
+      }
+      try {
+        const res = await fetch(url, { method: "HEAD", cache: "no-store" });
+        availabilityMap[game.id] = res.ok;
+        return res.ok;
+      } catch (e) {
+        const ok = !game.pending;
+        availabilityMap[game.id] = ok;
+        return ok;
+      }
+    }
+
+    function renderCardGraphic(g, isPending) {
+      const c = g.colorVar;
+      if (g.id === "guess-number") {
+        return `<svg viewBox="0 0 260 84" aria-hidden="true"><line x1="28" y1="52" x2="232" y2="52" stroke="var(--border)" stroke-width="2"/><line x1="78" y1="52" x2="182" y2="52" stroke="${c}" stroke-width="3.5"/><circle cx="130" cy="52" r="6" fill="${c}"/><text x="130" y="30" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="monospace">low ← mid → high</text></svg>`;
+      }
+      if (g.id === "coin-flip") {
+        return `<svg viewBox="0 0 260 84" aria-hidden="true"><circle cx="102" cy="42" r="18" fill="color-mix(in srgb, ${c} 15%, transparent)" stroke="${c}" stroke-width="2.5"/><text x="102" y="47" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">H</text><circle cx="158" cy="42" r="18" fill="none" stroke="var(--border)" stroke-width="2"/><text x="158" y="47" text-anchor="middle" fill="var(--muted)" font-size="13" font-weight="700">T</text></svg>`;
+      }
+      if (g.id === "guess-password") {
+        return `<svg viewBox="0 0 260 84" aria-hidden="true"><rect x="64" y="28" width="26" height="28" rx="5" fill="color-mix(in srgb, ${c} 14%, transparent)" stroke="${c}" stroke-width="2"/><rect x="98" y="28" width="26" height="28" rx="5" fill="color-mix(in srgb, ${c} 14%, transparent)" stroke="${c}" stroke-width="2"/><rect x="132" y="28" width="26" height="28" rx="5" fill="none" stroke="var(--border)" stroke-width="2"/><rect x="166" y="28" width="26" height="28" rx="5" fill="none" stroke="var(--border)" stroke-width="2"/><text x="77" y="47" text-anchor="middle" fill="var(--text)" font-size="13" font-family="monospace">*</text><text x="111" y="47" text-anchor="middle" fill="var(--text)" font-size="13" font-family="monospace">*</text></svg>`;
+      }
+      if (g.id === "free-draw") {
+        const sub = isPending ? "free-draw.html (404)" : "2D Canvas Sketching";
+        return `<svg viewBox="0 0 260 84" aria-hidden="true"><path d="M40 54 Q100 16 150 42 T220 24" fill="none" stroke="${c}" stroke-width="2.5" ${isPending ? 'stroke-dasharray="5 4"' : ""}/><text x="130" y="72" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="monospace">${sub}</text></svg>`;
+      }
+      const sub = isPending ? "cookie-clicker.html (404)" : "Delta-Time Simulation";
+      return `<svg viewBox="0 0 260 84" aria-hidden="true"><circle cx="130" cy="34" r="16" fill="color-mix(in srgb, ${c} 14%, transparent)" stroke="${c}" stroke-width="2" ${isPending ? 'stroke-dasharray="4 4"' : ""}/><text x="130" y="72" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="monospace">${sub}</text></svg>`;
+    }
+
+    function renderPortfolioGuide() {
+      const box = $("portfolioGuideGrid");
+      if (!box) return;
+      box.innerHTML = "";
+      GAMES.forEach(g => {
+        const isPending = availabilityMap[g.id] === false;
+        const el = document.createElement("div");
+        el.className = "guide-card";
+        el.style.setProperty("--guide-accent", g.colorVar);
+        el.innerHTML = `
+          <div class="row" style="justify-content:space-between;">
+            <strong>${g.title}</strong>
+            <span class="badge">${g.bigO}${isPending ? " • 404" : ""}</span>
+          </div>
+          <p>${g.understanding}</p>`;
+        box.appendChild(el);
+      });
+    }
+
+    function renderLobby() {
+      const q = $("searchInput").value.trim().toLowerCase();
+      const sortMode = $("sortSelect").value;
+      const grid = $("gameGrid");
+      grid.innerHTML = "";
+
+      const filtered = GAMES.filter(g => {
+        if (activeCategory === "fav" && !state.favorites.includes(g.id)) return false;
+        if (activeCategory === "ready" && availabilityMap[g.id] === false) return false;
+        if (!["all", "fav", "ready"].includes(activeCategory) && g.category !== activeCategory) return false;
+        if (q && !(g.title.toLowerCase().includes(q) || g.description.toLowerCase().includes(q) || g.category.toLowerCase().includes(q) || g.bigO.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      if (sortMode === "az") filtered.sort((a, b) => a.title.localeCompare(b.title));
+      else if (sortMode === "best") filtered.sort((a, b) => (state.completed[b.id] ? 1 : 0) - (state.completed[a.id] ? 1 : 0));
+
+      const masteredTotal = GAMES.filter(g => state.completed[g.id]).length;
+      $("masteredCount").textContent = `Mastered: ${masteredTotal} / ${GAMES.length}`;
+      applyAppearance();
+      renderPortfolioGuide();
+
+      const lastGame = GAMES.find(g => g.id === state.lastPlayed);
+      const contBtn = $("btnContinue");
+      if (lastGame && (state.bestScores[lastGame.id] !== undefined || state.completed[lastGame.id])) {
+        contBtn.classList.remove("hidden");
+        contBtn.textContent = `Continue: ${lastGame.title}`;
+      } else contBtn.classList.add("hidden");
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted);">No matching games found.</div>`;
+        return;
+      }
+
+      filtered.forEach(g => {
+        const isFav = state.favorites.includes(g.id);
+        const best = state.bestScores[g.id];
+        const done = !!state.completed[g.id];
+        const isPending = availabilityMap[g.id] === false;
+        const cardDesc = isPending && g.pendingDesc ? g.pendingDesc : g.description;
+
+        const card = document.createElement("article");
+        card.className = "card";
+        card.style.setProperty("--card-accent", g.colorVar);
+        card.innerHTML = `
+          <div>
+            <div class="card-banner">${renderCardGraphic(g, isPending)}</div>
+            <div class="card-top-row" style="margin-top:8px;">
+              <div class="row" style="gap:6px;">
+                <span class="badge cat">${g.category}</span>
+                <span class="badge">${g.bigO}</span>
+              </div>
+              ${isPending ? `<span class="badge warn">404</span>` : (done ? `<span class="badge ok">&#10003; Played</span>` : "")}
+            </div>
+            <h2 class="card-title">${g.title}</h2>
+            <p class="card-desc">${cardDesc}</p>
+          </div>
+          <div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+              Best: <strong style="color:var(--text);">${best !== undefined ? `${best} ${g.unit}` : "—"}</strong>
+            </div>
+            <div class="card-foot">
+              <button class="btn sm" style="flex:1;background:${g.colorVar};" onclick="launchGame('${g.id}')">Play</button>
+              <button class="fav-btn ${isFav ? "saved" : ""}" onclick="toggleFav('${g.id}')" aria-label="Favorite ${g.title}" title="Favorite">${isFav ? "&#9829;" : "&#9825;"}</button>
+            </div>
+          </div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleFav(id) {
+      const idx = state.favorites.indexOf(id);
+      if (idx >= 0) state.favorites.splice(idx, 1); else state.favorites.push(id);
+      saveState(); renderLobby();
+    }
+    function continueLastGame() { launchGame(state.lastPlayed || "guess-number"); }
+    function launchRandom() {
+      const avail = GAMES.filter(g => availabilityMap[g.id] !== false);
+      const pool = avail.length ? avail : GAMES;
+      launchGame(pool[Math.floor(Math.random() * pool.length)].id);
+    }
+
+    function openHub(tab = "shop") { openModal("hubModal"); switchHub(tab); }
+    function switchHub(tab) {
+      ["shop", "quests", "challenge", "audio"].forEach(t => {
+        $("hubTab" + t[0].toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+        $("hubPane" + t[0].toUpperCase() + t.slice(1)).classList.toggle("hidden", t !== tab);
+      });
+      if (tab === "shop") renderShop();
+      else if (tab === "quests") renderQuestsInto($("hubQuestsList"), () => switchHub("quests"));
+      else if (tab === "challenge") renderChallengePane();
+    }
+
+    function renderQuestsInto(container, onClaimRefresh) {
+      applyAppearance();
+      container.innerHTML = "";
+      getQuests().forEach(q => {
+        const ready = q.prog >= q.target;
+        const claimed = state.claimedQuests.includes(q.id);
+        const row = document.createElement("div");
+        row.className = "list-row";
+        row.innerHTML = `
+          <div>
+            <strong>${q.title}</strong> <span class="badge">${q.prog}/${q.target}</span>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">${q.desc}</div>
+          </div>`;
+        const btn = document.createElement("button");
+        btn.className = "btn sm " + (claimed ? "sec" : "");
+        btn.disabled = !ready || claimed;
+        btn.textContent = claimed ? "Claimed" : ready ? `Claim +${q.reward}` : `+${q.reward} Coins`;
+        btn.onclick = () => {
+          state.claimedQuests.push(q.id);
+          addTokens(q.reward, `Quest: ${q.title}`);
+          AudioFX.play("win");
+          if (onClaimRefresh) onClaimRefresh();
+        };
+        row.appendChild(btn);
+        container.appendChild(row);
+      });
+    }
+
+    function renderShop() {
+      applyAppearance();
+      const grid = $("shopGrid");
+      grid.innerHTML = "";
+      const items = SHOP_ITEMS.filter(it => activeShopCat === "all" || it.cat === activeShopCat);
+      items.forEach(it => {
+        const owned = state.unlockedShop.includes(it.id);
+        const eq = state.equipped[it.cat] === it.val;
+        const card = document.createElement("div");
+        card.className = "shop-item" + (eq ? " equipped" : "");
+        card.innerHTML = `
+          <div>
+            <div class="row" style="justify-content:space-between;margin-bottom:4px;">
+              <span class="badge">${it.cat.toUpperCase()}</span>
+              ${it.color ? `<span class="swatch" style="background:${it.color};"></span>` : ""}
+            </div>
+            <strong style="font-size:13.5px;">${it.name}</strong>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${it.desc}</div>
+          </div>`;
+        const btn = document.createElement("button");
+        btn.className = "btn sm " + (eq ? "sec" : "");
+        if (eq) { btn.textContent = "Equipped"; btn.disabled = true; }
+        else if (owned) {
+          btn.textContent = "Equip";
+          btn.onclick = () => { state.equipped[it.cat] = it.val; saveState(); applyAppearance(); AudioFX.play("tap"); renderShop(); };
+        } else {
+          btn.textContent = `Unlock (${it.cost} Coins)`;
+          btn.onclick = () => {
+            if (state.tokens < it.cost) { showToast(`Need ${it.cost - state.tokens} more Coins`); return; }
+            state.tokens -= it.cost;
+            state.unlockedShop.push(it.id);
+            state.equipped[it.cat] = it.val;
+            saveState(); applyAppearance(); AudioFX.play("win");
+            showToast(`Unlocked & equipped ${it.name}!`);
+            renderShop();
+          };
+        }
+        card.appendChild(btn);
+        grid.appendChild(card);
+      });
+    }
+
+    function renderChallengePane() {
+      const sel = $("chalGameSelect");
+      if (!sel.options.length) GAMES.forEach(g => { const o = document.createElement("option"); o.value = g.id; o.textContent = g.title; sel.appendChild(o); });
+      if (currentGame) sel.value = currentGame.id;
+      onChallengeGameChange();
+    }
+    function onChallengeGameChange() {
+      const id = $("chalGameSelect").value || "guess-number";
+      const g = GAMES.find(x => x.id === id) || GAMES[0];
+      const best = state.bestScores[g.id];
+      $("chalTargetInput").value = best !== undefined ? best : g.defaultTarget;
+      renderBenchmarks();
+    }
+    function renderBenchmarks() {
+      const id = $("chalGameSelect").value || "guess-number";
+      const g = GAMES.find(x => x.id === id) || GAMES[0];
+      const box = $("benchmarkList"); box.innerHTML = "";
+      const entries = [...g.rivals.map(r => ({ ...r, you: false }))];
+      if (state.bestScores[g.id] !== undefined) entries.push({ name: "You (Device Best)", score: Number(state.bestScores[g.id]), you: true });
+      entries.sort((a, b) => g.lowWins ? a.score - b.score : b.score - a.score);
+      entries.forEach((r, i) => {
+        const div = document.createElement("div"); div.className = "list-row";
+        if (r.you) div.style.borderColor = "var(--accent)";
+        div.innerHTML = `<span>#${i + 1} ${r.name}</span><strong>${r.score} ${g.unit}</strong>`;
+        box.appendChild(div);
+      });
+    }
+    function getChallengeConfig() {
+      const id = $("chalGameSelect").value || (currentGame && currentGame.id) || "coin-flip";
+      const g = GAMES.find(x => x.id === id) || GAMES[0];
+      const seed = activeSeed || Math.floor(1000 + Math.random() * 9000);
+      const rawTgt = parseFloat($("chalTargetInput")?.value);
+      const target = !isNaN(rawTgt) ? rawTgt : (state.bestScores[g.id] !== undefined ? state.bestScores[g.id] : g.defaultTarget);
+      return { g, seed, target };
+    }
+    function copyChallengeLink(gameOverride = null) {
+      if (gameOverride) {
+        const g = GAMES.find(x => x.id === gameOverride) || GAMES[0];
+        const seed = activeSeed || Math.floor(1000 + Math.random() * 9000);
+        const target = state.bestScores[g.id] !== undefined ? state.bestScores[g.id] : g.defaultTarget;
+        copyText(`${BASE_URL}#challenge=${g.id}:${seed}:${target}`, `Challenge link copied (${g.title} • Target: ${target} ${g.unit})`);
+        return;
+      }
+      const { g, seed, target } = getChallengeConfig();
+      copyText(`${BASE_URL}#challenge=${g.id}:${seed}:${target}`, `Challenge link copied (${g.title} • Target: ${target} ${g.unit})`);
+    }
+    function copyCurrentChallengeLink() { if (currentGame) copyChallengeLink(currentGame.id); }
+    function testChallengeNow() {
+      const { g, seed, target } = getChallengeConfig();
+      closeModal("hubModal");
+      incomingChallenge = { gameId: g.id, seed, target, resolved: false, won: false };
+      launchGame(g.id, seed);
+    }
+    function startPassAndPlay() {
+      const id = $("chalGameSelect").value || "guess-number";
+      const p1 = ($("p1Input").value || "Player 1").trim().slice(0, 18);
+      const p2 = ($("p2Input").value || "Player 2").trim().slice(0, 18);
+      const seed = Math.floor(1000 + Math.random() * 9000);
+      incomingChallenge = null;
+      duelState = { p1, p2, turn: 1, p1Score: null, p2Score: null, seed, rewarded: false };
+      closeModal("hubModal");
+      launchGame(id, seed);
+    }
+
+    function openScoreEntry(mode) {
+      if (!currentGame) return;
+      scoreEntryContext = { mode };
+      if (mode === "manual") {
+        $("scoreModalTitle").textContent = `Log ${currentGame.title} Score`;
+        $("scoreModalPrompt").textContent = `Enter your ${currentGame.unit} score to save progress & check Challenges:`;
+        $("scoreModalInput").value = (incomingChallenge && !currentGame.lowWins) ? incomingChallenge.target : (state.bestScores[currentGame.id] ?? currentGame.defaultTarget);
+      } else if (mode === "duel1") {
+        $("scoreModalTitle").textContent = `${duelState.p1}'s Score`;
+        $("scoreModalPrompt").textContent = `Enter ${duelState.p1}'s ${currentGame.unit} score before passing to ${duelState.p2}:`;
+        $("scoreModalInput").value = Math.max(1, liveTelemetry.attempts);
+      } else {
+        $("scoreModalTitle").textContent = `${duelState.p2}'s Score`;
+        $("scoreModalPrompt").textContent = `Enter ${duelState.p2}'s ${currentGame.unit} score (Beat ${duelState.p1}: ${duelState.p1Score}):`;
+        $("scoreModalInput").value = Math.max(1, liveTelemetry.attempts);
+      }
+      openModal("scoreEntryModal");
+      setTimeout(() => $("scoreModalInput").focus(), 40);
+    }
+
+    function submitScoreEntry() {
+      if (!currentGame || !scoreEntryContext) return;
+      const num = parseFloat($("scoreModalInput").value);
+      if (isNaN(num)) { showToast("Enter a valid number."); return; }
+      const mode = scoreEntryContext.mode;
+      closeModal("scoreEntryModal");
+      if (mode === "manual") {
+        recordRoundScore(currentGame, num, true);
+      } else if (mode === "duel1" && duelState) {
+        duelState.p1Score = num;
+        duelState.turn = 2;
+        launchGame(currentGame.id, duelState.seed);
+      } else if (mode === "duel2" && duelState) {
+        duelState.p2Score = num;
+        updateChallengeBanner();
+      }
+    }
+
+    function stopStage() {
+      if (gameAbort) { gameAbort.abort(); gameAbort = null; }
+      clearInterval(sessionTimer); clearInterval(iframePoll);
+      sessionTimer = null; iframePoll = null;
+      const ifr = $("gameIframe");
+      if (ifr) { ifr.onload = null; ifr.onerror = null; ifr.src = "about:blank"; }
+    }
+    function goLobby() {
+      stopStage();
+      currentGame = null;
+      incomingChallenge = null; duelState = null;
+      closeSideDrawer();
+      $("challengeOverlay").classList.add("hidden");
+      $("stageWrap").classList.remove("has-challenge");
+      if (location.hash.startsWith("#challenge=")) history.replaceState(null, "", BASE_URL);
+      $("stageView").classList.add("hidden");
+      $("studyView").classList.add("hidden");
+      $("lobbyView").classList.remove("hidden");
+      renderLobby();
+    }
+    function show404State(game) {
+      $("gameIframe").classList.add("hidden");
+      $("notFoundView").classList.remove("hidden");
+      $("notFoundTitle").textContent = `${game.file} — Not Found`;
+      $("notFoundMsg").textContent = `404: ${game.title} has not been created yet. Add ${game.file} to your GitHub repository and it will load automatically.`;
+      $("stageStatPill").textContent = "404 Not Found";
+      $("btnLogRound").classList.add("hidden");
+      liveTelemetry.lastEvent = "404 Not Found";
+      updateDrawerContents();
+    }
+
+    function dismissChallengeOverlay() {
+      $("challengeOverlay").classList.add("hidden");
+    }
+
+    function showChallengeVictory(title, desc, won) {
+      const ov = $("challengeOverlay");
+      const cel = state.equipped.celebrate || "clean";
+      ov.classList.toggle("celebrate-pulse", won && cel === "pulse");
+      const tag = $("chalOverlayTag");
+      tag.textContent = won ? (cel === "champ" ? "Champion • Challenge Won" : "Challenge Won") : "Challenge Finished";
+      tag.className = "badge " + (won ? "ok" : "warn");
+      $("chalOverlayTitle").textContent = title;
+      $("chalOverlayDesc").textContent = desc;
+      ov.classList.remove("hidden");
+    }
+
+    async function launchGame(gameId, seedOverride = null) {
+      const game = GAMES.find(g => g.id === gameId);
+      if (!game) { showToast("Game not found."); return; }
+
+      stopStage();
+      gameAbort = new AbortController();
+      currentGame = game;
+      activeSeed = seedOverride !== null ? seedOverride : Math.floor(1000 + Math.random() * 9000);
+      sessionSeconds = 0;
+      liveTelemetry = { attempts: 0, lastEvent: "Loaded", score: null };
+      closeSideDrawer();
+      $("challengeOverlay").classList.add("hidden");
+
+      if (incomingChallenge && incomingChallenge.gameId === game.id) {
+        incomingChallenge.resolved = false;
+        incomingChallenge.won = false;
+      }
+
+      state.lastPlayed = game.id;
+      saveState();
+
+      $("lobbyView").classList.add("hidden");
+      $("studyView").classList.add("hidden");
+      $("stageView").classList.remove("hidden");
+      $("stageTitle").textContent = game.title;
+      $("stageStatPill").textContent = state.bestScores[game.id] !== undefined ? `Best: ${state.bestScores[game.id]} ${game.unit}` : "Ready";
+      $("btnLogRound").classList.toggle("hidden", IS_OWN_HOST || availabilityMap[game.id] === false);
+
+      updateChallengeBanner();
+      updateDrawerContents();
+
+      sessionTimer = setInterval(() => {
+        if (!document.hidden && currentGame) { sessionSeconds++; if (activeDrawer === "xray") $("xraySession").textContent = `${sessionSeconds}s`; }
+      }, 1000);
+
+      const exists = await checkGameExists(game);
+      if (!currentGame || currentGame.id !== game.id) return;
+      if (!exists) { show404State(game); return; }
+
+      $("notFoundView").classList.add("hidden");
+      const ifr = $("gameIframe"); ifr.classList.remove("hidden");
+      ifr.onerror = () => { if (game.pending) { availabilityMap[game.id] = false; show404State(game); } };
+      ifr.onload = () => {
+        if (!currentGame || currentGame.id !== game.id) return;
+        const ok = hookGameIframe(ifr, game);
+        if (!ok) return;
+        try {
+          ifr.contentWindow.postMessage({ type: "INIT_CONFIG", seed: activeSeed, muted: AudioFX.muted, targetBest: state.bestScores[game.id] ?? null }, EXPECTED_ORIGIN);
+          ifr.contentWindow.focus();
+        } catch (e) {}
+      };
+      ifr.src = getGameUrl(game) + `?seed=${activeSeed}`;
+    }
+
+    function restartCurrentGame() { if (!currentGame) return; AudioFX.play("tap"); launchGame(currentGame.id, activeSeed); }
+
+    function hookGameIframe(ifr, game) {
+      try {
+        const iw = ifr.contentWindow, idoc = ifr.contentDocument;
+        if (!iw || !idoc) return true;
+        const initialText = idoc.body ? idoc.body.innerText : "";
+        if (/404|file not found|there isn't a github pages site here/i.test((idoc.title || "") + " " + initialText)) {
+          availabilityMap[game.id] = false; show404State(game); return false;
+        }
+        const sig = gameAbort ? gameAbort.signal : undefined;
+        const onGuessEvent = () => {
+          liveTelemetry.attempts++;
+          liveTelemetry.lastEvent = `Attempt #${liveTelemetry.attempts}`;
+          AudioFX.play(game.id === "coin-flip" ? "flip" : "narrow");
+          if (activeDrawer === "xray") updateDrawerContents();
+        };
+        idoc.addEventListener("keydown", e => { if (e.key === "Enter") onGuessEvent(); }, { signal: sig });
+        idoc.addEventListener("click", e => { if (e.target && e.target.closest("button, input[type='button'], input[type='submit']")) onGuessEvent(); }, { signal: sig });
+
+        const checkText = txt => {
+          if (!txt || !currentGame || currentGame.id !== game.id) return;
+          if (game.id === "guess-number") {
+            const won = /\b(you got it|you win|correct|guessed it|congratulations|you found)\b/i.test(txt);
+            const match = txt.match(/(\d+)\s*(?:guesses?|tries|attempts?)/i) || txt.match(/(?:guesses?|tries|attempts?)\s*[:=]\s*(\d+)/i);
+            if (won) recordRoundScore(game, match ? Number(match[1]) : Math.max(1, liveTelemetry.attempts), true);
+          } else if (game.id === "coin-flip") {
+            const m = txt.match(/(?:current\s*)?(?:streak|wins|in\s*a\s*row|score)\s*[:=\-]?\s*(\d+)/i) || txt.match(/(\d+)\s*(?:in\s*a\s*row|streak)/i);
+            if (m && Number(m[1]) >= 0) recordRoundScore(game, Number(m[1]), false);
+          } else if (game.id === "guess-password") {
+            if (/\b(the password was|the password is|answer was|answer is|password revealed|you cracked|correct password|149,?741,?916,?160)\b/i.test(txt)) {
+              recordRoundScore(game, Math.max(1, liveTelemetry.attempts), true);
+            }
+          }
+        };
+        const scanDoc = () => {
+          if (!idoc.body) return;
+          const bodyTxt = idoc.body.innerText || "";
+          const fieldTxt = Array.from(idoc.querySelectorAll("textarea, pre, code")).map(el => el.value || el.textContent || "").join("\n");
+          checkText(bodyTxt + "\n" + fieldTxt);
+        };
+        const origAlert = iw.alert; iw.alert = function(msg) { checkText(String(msg || "")); return origAlert.apply(this, arguments); };
+        const origPrompt = iw.prompt; iw.prompt = function() { onGuessEvent(); return origPrompt.apply(this, arguments); };
+        if (typeof iw.println === "function") { const op = iw.println; iw.println = function(m) { checkText(String(m || "")); return op.apply(this, arguments); }; }
+        if (idoc.body) {
+          const mo = new MutationObserver(scanDoc);
+          mo.observe(idoc.body, { childList: true, subtree: true, characterData: true });
+          if (sig) sig.addEventListener("abort", () => mo.disconnect(), { once: true });
+        }
+        iframePoll = setInterval(scanDoc, 450);
+        return true;
+      } catch (e) {
+        $("btnLogRound").classList.remove("hidden");
+        return true;
+      }
+    }
+
+    window.addEventListener("message", ev => {
+      const ifr = $("gameIframe");
+      if (!ifr || !ifr.contentWindow || ev.source !== ifr.contentWindow) return;
+      if (!ev.data || typeof ev.data !== "object" || !currentGame) return;
+      const num = parseFloat(ev.data.score);
+      if (ev.data.type === "SCORE_UPDATE" && !isNaN(num)) recordRoundScore(currentGame, num, false);
+      else if (["WIN", "GAME_OVER"].includes(ev.data.type)) recordRoundScore(currentGame, isNaN(num) ? Math.max(1, liveTelemetry.attempts) : num, true);
+    });
+
+    // Fixed firstClear logic + Immediate Auto-Ending Challenges (+10 Coins)
+    function recordRoundScore(game, score, isRoundEnd) {
+      if (liveTelemetry.score === score && !isRoundEnd) return;
+      liveTelemetry.score = score;
+      liveTelemetry.lastEvent = isRoundEnd ? `Completed (${score} ${game.unit})` : `${game.unit}: ${score}`;
+
+      const firstClear = !state.completed[game.id] && (isRoundEnd || score > 0);
+      if (isRoundEnd || score > 0) state.completed[game.id] = true;
+
+      const prev = parseFloat(state.bestScores[game.id]);
+      const improved = (score > 0 || game.lowWins) && (isNaN(prev) || (game.lowWins ? score < prev : score > prev));
+      if (improved) {
+        state.bestScores[game.id] = score;
+        AudioFX.play("win");
+        addTokens(firstClear ? 15 : 5, `New Best: ${score} ${game.unit}`);
+      } else if (firstClear) {
+        AudioFX.play("win");
+        addTokens(10, `${game.title} Completed`);
+      } else if (isRoundEnd) {
+        addTokens(3, `${game.title} Replay`);
+      }
+
+      $("stageStatPill").textContent = `${score} ${game.unit}` + (state.bestScores[game.id] !== undefined ? ` (Best: ${state.bestScores[game.id]})` : "");
+      saveState(); applyAppearance();
+
+      // Immediate Challenge Auto-Resolution
+      if (incomingChallenge && incomingChallenge.gameId === game.id && !incomingChallenge.resolved) {
+        const target = parseFloat(incomingChallenge.target);
+        if (!game.lowWins) {
+          // Higher-is-better (e.g. Coin Flip streak): hitting target immediately ends & wins the challenge!
+          if (score >= target) {
+            incomingChallenge.resolved = true;
+            incomingChallenge.won = true;
+            state.challengeWins++; saveState();
+            AudioFX.play("duelVictory");
+            addTokens(10, "Challenge Won");
+            updateChallengeBanner(score);
+            showChallengeVictory("Challenge Won! (+10 Coins)", `You hit ${score} ${game.unit} (target: ${target}) on Seed #${incomingChallenge.seed}.`, true);
+          } else {
+            updateChallengeBanner(score);
+          }
+        } else if (isRoundEnd) {
+          // Lower-is-better (e.g. Guess Number): finishing at or under target wins immediately
+          incomingChallenge.resolved = true;
+          if (score <= target) {
+            incomingChallenge.won = true;
+            state.challengeWins++; saveState();
+            AudioFX.play("duelVictory");
+            addTokens(10, "Challenge Won");
+            updateChallengeBanner(score);
+            showChallengeVictory("Challenge Won! (+10 Coins)", `Solved in ${score} ${game.unit} (target: <= ${target}) on Seed #${incomingChallenge.seed}.`, true);
+          } else {
+            incomingChallenge.won = false;
+            updateChallengeBanner(score);
+            showChallengeVictory("Challenge Missed", `Finished in ${score} ${game.unit} (needed <= ${target}). Try again on Seed #${incomingChallenge.seed}!`, false);
+          }
+        }
+      }
+
+      // Immediate Pass-and-Play Duel Auto-Resolution
+      if (duelState && currentGame && duelState.turn === 2 && !duelState.rewarded && !game.lowWins && score > duelState.p1Score) {
+        duelState.p2Score = score;
+        duelState.rewarded = true;
+        AudioFX.play("duelVictory");
+        addTokens(10, `${duelState.p2} Wins Duel`);
+        updateChallengeBanner();
+        showChallengeVictory(`${duelState.p2} Wins the Duel! (+10 Coins)`, `${duelState.p2} hit ${score} ${game.unit} and beat ${duelState.p1}'s ${duelState.p1Score}!`, true);
+      } else if (duelState && isRoundEnd) {
+        if (duelState.turn === 1 && duelState.p1Score === null) { duelState.p1Score = score; updateChallengeBanner(); }
+        else if (duelState.turn === 2 && duelState.p2Score === null) { duelState.p2Score = score; updateChallengeBanner(); }
+      }
+
+      if (activeDrawer) updateDrawerContents();
+    }
+
+    function updateChallengeBanner(liveScore = null) {
+      const bar = $("challengeBar"), txt = $("challengeStatusText"), ctrl = $("duelControls"), wrap = $("stageWrap");
+      ctrl.innerHTML = "";
+      bar.classList.remove("won");
+
+      if (duelState && currentGame) {
+        wrap.classList.add("has-challenge");
+        bar.classList.remove("hidden");
+        if (duelState.turn === 1) {
+          txt.textContent = `Duel (Seed #${duelState.seed}) — ${duelState.p1}'s turn` + (duelState.p1Score !== null ? ` (Score: ${duelState.p1Score})` : "");
+          const b = document.createElement("button"); b.className = "btn sm"; b.textContent = `End ${duelState.p1}'s Turn`;
+          b.onclick = () => {
+            if (duelState.p1Score !== null) { duelState.turn = 2; launchGame(currentGame.id, duelState.seed); }
+            else openScoreEntry("duel1");
+          };
+          ctrl.appendChild(b);
+        } else if (duelState.p2Score === null) {
+          txt.textContent = `Duel (Seed #${duelState.seed}) — ${duelState.p2}'s turn (Beat ${duelState.p1}: ${duelState.p1Score})`;
+          const b = document.createElement("button"); b.className = "btn sm"; b.textContent = `Finish ${duelState.p2}'s Turn`;
+          b.onclick = () => openScoreEntry("duel2");
+          ctrl.appendChild(b);
+        } else {
+          const s1 = duelState.p1Score, s2 = duelState.p2Score;
+          const p1Wins = currentGame.lowWins ? s1 < s2 : s1 > s2;
+          const winner = s1 === s2 ? "Tie Game!" : (p1Wins ? duelState.p1 : duelState.p2) + " Wins!";
+          txt.textContent = `Duel Result: ${duelState.p1} (${s1}) vs ${duelState.p2} (${s2}) — ${winner}`;
+          bar.classList.add("won");
+          if (!duelState.rewarded && s1 !== s2) {
+            duelState.rewarded = true;
+            AudioFX.play("duelVictory");
+            addTokens(10, `${p1Wins ? duelState.p1 : duelState.p2} Wins Duel`);
+          }
+          const b = document.createElement("button"); b.className = "btn sec sm"; b.textContent = "Rematch";
+          b.onclick = () => { duelState.turn = 1; duelState.p1Score = null; duelState.p2Score = null; duelState.rewarded = false; duelState.seed = Math.floor(1000 + Math.random() * 9000); launchGame(currentGame.id, duelState.seed); };
+          ctrl.appendChild(b);
+        }
+        return;
+      }
+
+      if (incomingChallenge && currentGame && incomingChallenge.gameId === currentGame.id) {
+        wrap.classList.add("has-challenge");
+        bar.classList.remove("hidden");
+        const cmp = currentGame.lowWins ? `<= ${incomingChallenge.target}` : `${incomingChallenge.target}+`;
+        if (incomingChallenge.resolved) {
+          bar.classList.toggle("won", incomingChallenge.won);
+          txt.textContent = incomingChallenge.won
+            ? `Challenge Won! (+10 Coins) — Reached ${liveScore} ${currentGame.unit} on Seed #${incomingChallenge.seed}`
+            : `Challenge Ended (${liveScore} vs ${cmp} ${currentGame.unit})`;
+        } else {
+          const prog = liveScore !== null ? ` • Live: ${liveScore}` : "";
+          txt.textContent = `Challenge Active (Seed #${incomingChallenge.seed}) — Reach ${cmp} ${currentGame.unit} for +10 Coins${prog}`;
+        }
+        const dismiss = document.createElement("button"); dismiss.className = "btn sec sm"; dismiss.textContent = "Exit Challenge";
+        dismiss.onclick = () => { incomingChallenge = null; bar.classList.add("hidden"); wrap.classList.remove("has-challenge"); dismissChallengeOverlay(); };
+        ctrl.appendChild(dismiss);
+        return;
+      }
+
+      wrap.classList.remove("has-challenge");
+      bar.classList.add("hidden");
+    }
+
+    function toggleSideDrawer(kind) {
+      if (activeDrawer === kind) { closeSideDrawer(); return; }
+      activeDrawer = kind;
+      $("sideDrawer").classList.remove("hidden");
+      $("stageWrap").classList.add("with-side");
+      $("drawerQuestsPane").classList.toggle("hidden", kind !== "quests");
+      $("drawerXrayPane").classList.toggle("hidden", kind !== "xray");
+      $("btnStageQuests").classList.toggle("active", kind === "quests");
+      $("btnXray").classList.toggle("active", kind === "xray");
+      if (kind === "xray" && !state.usedInspector) { state.usedInspector = true; saveState(); applyAppearance(); }
+      updateDrawerContents();
+    }
+    function closeSideDrawer() {
+      activeDrawer = null;
+      $("sideDrawer").classList.add("hidden");
+      $("stageWrap").classList.remove("with-side");
+      $("btnStageQuests")?.classList.remove("active");
+      $("btnXray")?.classList.remove("active");
+    }
+    function updateDrawerContents() {
+      if (!currentGame) return;
+      if (activeDrawer === "quests") {
+        $("stageQuestSpecific").innerHTML = `<span>${currentGame.gameQuest}</span>`;
+        renderQuestsInto($("stageQuestsList"), updateDrawerContents);
+      } else if (activeDrawer === "xray") {
+        $("xrayUnderstand").textContent = currentGame.understanding;
+        $("xrayBigO").textContent = currentGame.bigO;
+        $("xraySpace").textContent = currentGame.spaceO;
+        $("xraySession").textContent = `${sessionSeconds}s`;
+        $("xrayBullets").innerHTML = currentGame.bullets.map(b => `<li>${b}</li>`).join("");
+        $("xrayCode").textContent = currentGame.codeSnippet;
+        const rows = [
+          `Source: ${getGameUrl(currentGame)}`,
+          `Status: ${availabilityMap[currentGame.id] === false ? "404 Not Found" : liveTelemetry.lastEvent}`,
+          `Attempts / Actions: ${liveTelemetry.attempts}`,
+          `Seed: #${activeSeed || "—"}`
+        ];
+        if (currentGame.id === "guess-number") rows.push(`Theoretical Optimal (1–100): <= 7 steps`);
+        else if (currentGame.id === "coin-flip" && liveTelemetry.score) rows.push(`Streak Odds: 1 in ${Math.pow(2, liveTelemetry.score)}`);
+        else if (currentGame.id === "guess-password") rows.push(`Eliminated Candidates: ${liveTelemetry.attempts}`);
+        $("xrayTelemetry").innerHTML = rows.map(r => `<div>&bull; ${r}</div>`).join("");
+      }
+    }
+
+    function copyShareResult() {
+      if (!currentGame) return;
+      const best = state.bestScores[currentGame.id];
+      const status = best !== undefined ? `Best: ${best} ${currentGame.unit}` : "Played";
+      const flair = state.equipped.flair ? ` [${state.equipped.flair}]` : "";
+      copyText(`${currentGame.title} (${currentGame.bigO})${flair}\n${status}\nhttps://vm-64.github.io/play-js-games/`, "Result copied to clipboard");
+    }
+
+    function toggleFullscreen() { const f = $("stageFrame"); if (!document.fullscreenElement) f.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.().catch(() => {}); }
+
+    function toggleStudyView(show) {
+      if (show) {
+        stopStage(); currentGame = null;
+        if (!state.usedInspector) { state.usedInspector = true; saveState(); applyAppearance(); }
+        $("lobbyView").classList.add("hidden");
+        $("stageView").classList.add("hidden");
+        $("studyView").classList.remove("hidden");
+        const list = $("studyModulesList"); list.innerHTML = "";
+        GAMES.forEach(g => {
+          const card = document.createElement("div"); card.className = "arch-card"; card.style.marginBottom = "10px";
+          card.innerHTML = `
+            <div class="row" style="justify-content:space-between;margin-bottom:6px;">
+              <strong>${g.title} (${g.file})</strong>
+              <span class="badge">${g.bigO} &bull; Space ${g.spaceO}</span>
+            </div>
+            <p style="margin:0 0 6px;color:var(--muted);">${g.understanding}</p>
+            <ul style="margin:0 0 8px;padding-left:18px;color:var(--muted);">${g.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+            <pre class="code-block">${g.codeSnippet}</pre>`;
+          list.appendChild(card);
+        });
+      } else {
+        $("studyView").classList.add("hidden");
+        $("lobbyView").classList.remove("hidden");
+        renderLobby();
+      }
+    }
+
+    function copyPortfolioSummary() {
+      const lines = GAMES.map(g => `- ${g.title} (${g.bigO}): ${g.understanding}`).join("\n");
+      copyText(`Vaibhav Madhurakavi (@vm-64) — Zero-Server CS Portfolio\nhttps://vm-64.github.io/play-js-games/\nStack: Vanilla HTML5/CSS3/ES6+ (0 dependencies, 0 servers, CSP-enforced)\n\nUnderstanding the Games:\n${lines}`, "Portfolio summary copied");
+    }
+
+    function exportSaveJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = "play-js-games-device-save.json"; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Save exported (.json)");
+    }
+
+    function importSaveJson(ev) {
+      const file = ev.target.files && ev.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!parsed || typeof parsed !== "object") throw new Error("Invalid");
+          state = Object.assign(defaultState(), parsed);
+          saveState(); applyAppearance(); renderLobby();
+          showToast("Device save imported");
+        } catch (e) { showToast("Invalid save file"); }
+      };
+      reader.readAsText(file); ev.target.value = "";
+    }
+
+    function confirmResetSaveData() {
+      state = defaultState(); saveState(); applyAppearance();
+      closeModal("resetConfirmModal"); goLobby();
+      showToast("Device data cleared");
+    }
+
+    let issueMode = "bug";
+    function openIssueModal(mode) { switchIssueMode(mode); openModal("issueModal"); }
+    function switchIssueMode(mode) {
+      issueMode = mode;
+      $("issueTabBug").classList.toggle("active", mode === "bug");
+      $("issueTabIdea").classList.toggle("active", mode === "idea");
+      $("issueTitleInput").placeholder = mode === "bug" ? "e.g., Score didn't update in Coin Flip" : "e.g., Add Snake or Tic-Tac-Toe AI";
+      $("issueBodyInput").placeholder = mode === "bug" ? "Steps to reproduce the bug..." : "Describe the new game idea, rules, or CS concept...";
+      updateIssueLink();
+    }
+    function updateIssueLink() {
+      const title = encodeURIComponent((issueMode === "bug" ? "[Bug] " : "[Game Idea] ") + ($("issueTitleInput").value.trim() || "Feedback"));
+      const body = encodeURIComponent($("issueBodyInput").value.trim() || (issueMode === "bug" ? "Browser/Device:\nSteps to reproduce:" : "Game Concept:\nControls:\nCS Topic:"));
+      const labels = issueMode === "bug" ? "bug" : "enhancement";
+      $("githubIssueLink").href = `https://github.com/vm-64/play-js-games/issues/new?labels=${labels}&title=${title}&body=${body}`;
+    }
+    function copyIssueText() {
+      const prefix = issueMode === "bug" ? "[Bug]" : "[Game Idea]";
+      copyText(`${prefix} ${$("issueTitleInput").value.trim()}\n\n${$("issueBodyInput").value.trim()}`, "Copied to clipboard");
+    }
+
+    let openModalEl = null;
+    function openModal(id) {
+      const el = $(id); if (!el) return;
+      applyAppearance();
+      el.classList.add("open"); openModalEl = el;
+    }
+    function closeModal(id) { const el = $(id); if (!el) return; el.classList.remove("open"); if (openModalEl === el) openModalEl = null; }
+    document.querySelectorAll(".modal-bg").forEach(bg => bg.addEventListener("click", e => { if (e.target === bg) closeModal(bg.id); }));
+
+    window.addEventListener("keydown", e => {
+      if (openModalEl && e.key === "Escape") { closeModal(openModalEl.id); return; }
+      if (openModalEl && openModalEl.id === "scoreEntryModal" && e.key === "Enter") { e.preventDefault(); submitScoreEntry(); return; }
+      const tag = (document.activeElement || {}).tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || openModalEl) return;
+      const k = e.key.toLowerCase();
+      if (k === "m") toggleMute();
+      else if (currentGame) {
+        if (k === "r") restartCurrentGame();
+        else if (k === "x") toggleSideDrawer("xray");
+        else if (k === "f") toggleFullscreen();
+      }
+    });
+
+    let fpsFrames = 0, fpsLast = performance.now();
+    (function fpsTick(now) {
+      fpsFrames++;
+      if (now - fpsLast >= 1000) {
+        if (activeDrawer === "xray" && $("xrayFps")) $("xrayFps").textContent = `${fpsFrames} FPS`;
+        fpsFrames = 0; fpsLast = now;
+      }
+      requestAnimationFrame(fpsTick);
+    })(performance.now());
+
+    function parseHash() {
+      const h = location.hash;
+      if (h.startsWith("#challenge=")) {
+        const parts = h.slice(11).split(":");
+        if (parts.length >= 3) {
+          const [gameId, seedStr, target] = parts;
+          const seed = parseInt(seedStr, 10) || 1234;
+          incomingChallenge = { gameId, seed, target: parseFloat(target) || 1, resolved: false, won: false };
+          launchGame(gameId, seed);
+          return true;
+        }
+      }
+      return false;
+    }
+    window.addEventListener("hashchange", parseHash);
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      applyAppearance();
+      renderSpotlight();
+      resetSpotTimer();
+
+      const banner = $("spotlightBanner");
+      banner.addEventListener("mouseenter", () => clearInterval(spotTimer));
+      banner.addEventListener("mouseleave", resetSpotTimer);
+
+      $("searchInput").addEventListener("input", () => {
+        if ($("lobbyView").classList.contains("hidden")) goLobby();
+        renderLobby();
+      });
+
+      $("issueTitleInput").addEventListener("input", updateIssueLink);
+      $("issueBodyInput").addEventListener("input", updateIssueLink);
+
+      document.querySelectorAll("#filterPills .pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#filterPills .pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCategory = btn.dataset.cat;
+          renderLobby();
+        });
+      });
+
+      document.querySelectorAll("#shopFilterPills .pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#shopFilterPills .pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeShopCat = btn.dataset.shopcat;
+          renderShop();
+        });
+      });
+
+      if (!parseHash()) {
+        renderLobby();
+        await Promise.all(GAMES.map(g => checkGameExists(g)));
+        if (!currentGame) renderLobby();
+      }
+    });
+  </script>
+</body>
+</html>
