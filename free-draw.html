@@ -1,42 +1,28 @@
-var currentTool = "Black Pen";
 var currentColor = Color.BLACK;
-var currentSize = 4;
+var currentSize = 0;
 
 var lastX = -1;
 var lastY = -1;
 
 var statusText;
 var TOP_BAR = 40;
-var TOOLBAR_Y;
+var TOOLBAR_Y = 415;
 
 function start() {
-    TOOLBAR_Y = getHeight() - 65;
-
-    drawBackground();
     drawTopBar();
     drawToolbar();
 
-    mouseClickMethod(checkButtons);
     mouseDownMethod(startDraw);
     mouseDragMethod(keepDrawing);
 }
 
-function drawBackground() {
-    var bg = new Rectangle(getWidth(), getHeight());
-    bg.setPosition(0, 0);
-    bg.setColor(Color.WHITE);
-    add(bg);
-}
-
 function drawTopBar() {
     var topBox = new Rectangle(getWidth(), TOP_BAR);
-    topBox.setPosition(0, 0);
     topBox.setColor(new Color(242, 238, 228));
     add(topBox);
 
-    statusText = new Text("Tool: " + currentTool, "11pt Arial");
+    statusText = new Text("Tool: None", "11pt Arial");
     statusText.setPosition(10, 17);
-    statusText.setColor(Color.BLACK);
     add(statusText);
 
     var helpText = new Text("Click a tool below, then drag to draw.", "9pt Arial");
@@ -51,7 +37,6 @@ function drawTopBar() {
 
     var clearText = new Text("CLEAR", "9pt Arial");
     clearText.setPosition(341, 24);
-    clearText.setColor(Color.BLACK);
     add(clearText);
 }
 
@@ -63,12 +48,10 @@ function drawToolbar() {
 
     var penLabel = new Text("PEN COLORS", "8pt Arial");
     penLabel.setPosition(85, TOOLBAR_Y + 15);
-    penLabel.setColor(Color.BLACK);
     add(penLabel);
 
     var eraseLabel = new Text("ERASER", "8pt Arial");
     eraseLabel.setPosition(308, TOOLBAR_Y + 15);
-    eraseLabel.setColor(Color.BLACK);
     add(eraseLabel);
 
     // Pen buttons
@@ -120,7 +103,6 @@ function drawToolbar() {
 
     var eraseSmallText = new Text("S", "8pt Arial");
     eraseSmallText.setPosition(301, TOOLBAR_Y + 42);
-    eraseSmallText.setColor(Color.BLACK);
     add(eraseSmallText);
 
     var eraseBig = new Rectangle(40, 24);
@@ -130,13 +112,10 @@ function drawToolbar() {
 
     var eraseBigText = new Text("B", "8pt Arial");
     eraseBigText.setPosition(351, TOOLBAR_Y + 42);
-    eraseBigText.setColor(Color.BLACK);
     add(eraseBigText);
 }
 
-function checkButtons(e) {
-    var x = e.getX();
-    var y = e.getY();
+function checkButtons(x, y) {
     var btnTop = TOOLBAR_Y + 25;
     var btnBottom = TOOLBAR_Y + 49;
 
@@ -176,15 +155,15 @@ function checkButtons(e) {
 }
 
 function setTool(name, color, size) {
-    currentTool = name;
     currentColor = color;
     currentSize = size;
-    statusText.setText("Tool: " + currentTool);
+    statusText.setText("Tool: " + name);
 }
 
 function clearCanvas() {
+    currentColor = Color.BLACK;
+    currentSize = 0;
     removeAll();
-    drawBackground();
     drawTopBar();
     drawToolbar();
 }
@@ -193,14 +172,11 @@ function startDraw(e) {
     var x = e.getX();
     var y = e.getY();
 
-    if (y > TOP_BAR + 14 && y < TOOLBAR_Y - 14) {
+    checkButtons(x, y);
+
+    if (y > TOP_BAR + 14 && y < TOOLBAR_Y - 14 && currentSize > 0) {
         lastX = x;
         lastY = y;
-
-        var dot = new Circle(currentSize / 2);
-        dot.setPosition(x, y);
-        dot.setColor(currentColor);
-        add(dot);
     } else {
         lastX = -1;
         lastY = -1;
@@ -211,19 +187,14 @@ function keepDrawing(e) {
     var x = e.getX();
     var y = e.getY();
 
-    if (y > TOP_BAR + 14 && y < TOOLBAR_Y - 14 && lastX != -1) {
+    if (y > TOP_BAR + 14 && y < TOOLBAR_Y - 14 && lastX != -1 && currentSize > 0) {
         var line = new Line(lastX, lastY, x, y);
         line.setColor(currentColor);
         line.setLineWidth(currentSize);
         add(line);
-
-        var dot = new Circle(currentSize / 2);
-        dot.setPosition(x, y);
-        dot.setColor(currentColor);
-        add(dot);
     }
 
-    if (y > TOP_BAR + 14 && y < TOOLBAR_Y - 14) {
+    if (y > TOP_BAR + 14 && y < TOOLBAR_Y - 14 && currentSize > 0) {
         lastX = x;
         lastY = y;
     } else {
