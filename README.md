@@ -18,5 +18,3 @@ All core game code was written by Vaibhav Madhurakavi, with AI used for debuggin
 Copyright (c) 2026 Vaibhav Madhurakavi. All Rights Reserved.
 
 No part of this repository—including the source code, game designs, or text—may be copied, modified, distributed, or republished without explicit written permission from the author.
-
-https://search.google.com/search-console?resource_id=https%3A%2F%2Fvm-64.github.io%2Fplay-js-games%2F
